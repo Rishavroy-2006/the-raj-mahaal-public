@@ -24,7 +24,7 @@ const HERO_WA_URL = buildWhatsAppUrl(
 );
 
 const HERO_SOCIAL_BTN =
-  "focus-dark inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-ivory transition-all duration-200 hover:-translate-y-0.5 hover:border-gold-light/65 hover:bg-gold-light/20 hover:text-gold-light";
+  "focus-dark inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-interactive-dark-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-interactive-dark-ink hover:bg-interactive/20";
 
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -146,10 +146,10 @@ export function HeroSection() {
               className="mt-3.5 flex flex-wrap items-center gap-x-2.5 text-base leading-relaxed text-[#e7e7e7]"
             >
               <span>{VENUE_INFO.address.street}</span>
-              <span aria-hidden="true" className="text-[#edd38c]/70">
+              <span aria-hidden="true" className="text-stone/70">
                 &middot;
               </span>
-              <span className="font-bangla text-[#edd38c]">
+              <span className="font-bangla text-stone">
                 শুভ অনুষ্ঠান
               </span>
             </p>

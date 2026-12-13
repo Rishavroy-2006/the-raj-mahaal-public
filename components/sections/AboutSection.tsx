@@ -7,7 +7,7 @@ import {
   AlponaMandala,
   KalkaCorner,
 } from "@/components/ui/BengaliMotifs";
-import { ensureGsapPlugins, gsap, useGSAP } from "@/lib/gsap";
+import { ensureGsapPlugins, gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
 const ABOUT_STATS = [
   {
@@ -89,7 +89,11 @@ export function AboutSection() {
         }
       });
 
-      return () => mm.revert();
+      const rafId = requestAnimationFrame(() => ScrollTrigger.refresh());
+      return () => {
+        cancelAnimationFrame(rafId);
+        mm.revert();
+      };
     },
     { scope: sectionRef }
   );
@@ -102,30 +106,30 @@ export function AboutSection() {
       className="relative scroll-mt-24 overflow-hidden bg-[#fbf8f1] pt-24 pb-16 text-[#1a1214] sm:py-24"
     >
       {/* Subtle Bengali Alpona Courtyard Mandala Watermark */}
-      <AlponaMandala className="pointer-events-none absolute top-1/2 -right-24 h-[380px] w-[380px] -translate-y-1/2 text-[#9e1120] opacity-[0.065] sm:-right-16 sm:h-[460px] sm:w-[460px]" />
+      <AlponaMandala className="pointer-events-none absolute top-1/2 -right-24 h-[380px] w-[380px] -translate-y-1/2 text-[#1a1214] opacity-[0.055] sm:-right-16 sm:h-[460px] sm:w-[460px]" />
       <div className="relative z-10 mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-14 px-4 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:px-14">
-        {/* Left Column: 500x500 Kora Silk Surface Container with Bengali Kalka Paisley Filigree Corners */}
+        {/* Left Column: 500x500 Kora Silk Surface Container with Neutral Kalka Paisley Filigree Corners */}
         <div
           data-about-reveal
           data-gsap-animate
           className="mb-3 mr-1 flex justify-center sm:mb-0 sm:mr-0 lg:justify-start"
         >
-          <div className="relative aspect-square w-full max-w-[500px] border border-[#9e1120]/20 bg-[#f3ecdd] p-5 shadow-[0_24px_60px_-28px_rgba(18,12,14,0.28)] sm:p-8 lg:h-[500px] lg:w-[500px]">
+          <div className="relative aspect-square w-full max-w-[500px] border border-[#1a1214]/15 bg-[#f3ecdd] p-5 shadow-[0_24px_60px_-28px_rgba(18,12,14,0.28)] sm:p-8 lg:h-[500px] lg:w-[500px]">
             {/* Kalka Paisley Filigree Corners */}
             <div className="absolute top-2 left-2 sm:top-2.5 sm:left-2.5">
-              <KalkaCorner position="tl" className="text-[#9e1120]" />
+              <KalkaCorner position="tl" className="text-[#1a1214]/45" />
             </div>
             <div className="absolute top-2 right-2 sm:top-2.5 sm:right-2.5">
-              <KalkaCorner position="tr" className="text-[#9e1120]" />
+              <KalkaCorner position="tr" className="text-[#1a1214]/45" />
             </div>
             <div className="absolute bottom-2 left-2 sm:bottom-2.5 sm:left-2.5">
-              <KalkaCorner position="bl" className="text-[#9e1120]" />
+              <KalkaCorner position="bl" className="text-[#1a1214]/45" />
             </div>
             <div className="absolute right-2 bottom-2 sm:right-2.5 sm:bottom-2.5">
-              <KalkaCorner position="br" className="text-[#9e1120]" />
+              <KalkaCorner position="br" className="text-[#1a1214]/45" />
             </div>
 
-            <div className="relative h-full w-full overflow-hidden bg-[#d8d5bf]">
+            <div className="relative h-full w-full overflow-hidden bg-[#e5dfd0]">
               <Image
                 src="/images/events/bengali-wedding-mandap-square.webp"
                 alt="Bengali wedding rituals performed inside the red floral mandap canopy at The Raj Mahaal Banquet"
@@ -143,22 +147,22 @@ export function AboutSection() {
             </div>
 
             {/* Overlapping Serif Quote Box */}
-            <blockquote className="absolute -right-1 -bottom-5 flex h-34 w-44 flex-col justify-between border-t-[3px] border-[#9e1120] bg-[#120c0e] p-3 text-[#fbf8f1] shadow-2xl min-[430px]:h-40 min-[430px]:w-44 min-[430px]:p-4 sm:-right-6 sm:-bottom-6 sm:h-48 sm:w-48 sm:p-5">
+            <blockquote className="absolute -right-1 -bottom-5 flex h-34 w-44 flex-col justify-between border-t-[3px] border-[#1a1214]/70 bg-[#120c0e] p-3 text-[#fbf8f1] shadow-2xl min-[430px]:h-40 min-[430px]:w-44 min-[430px]:p-4 sm:-right-6 sm:-bottom-6 sm:h-48 sm:w-48 sm:p-5">
               <span
                 aria-hidden="true"
-                className="h-0.5 w-6 bg-[#edd38c]"
+                className="h-0.5 w-6 bg-white/35"
               />
               <p className="font-display text-xs leading-[1.32] text-pretty text-[#fbf8f1] min-[430px]:text-sm sm:text-base">
                 “Two climate-controlled levels built so every ceremony stays serene above dining.”
               </p>
-              <footer className="whitespace-nowrap text-xs font-medium tracking-[0.06em] text-[#edd38c] uppercase sm:tracking-[0.08em]">
+              <footer className="whitespace-nowrap text-xs font-medium tracking-[0.06em] text-stone uppercase sm:tracking-[0.08em]">
                 Sodepur · Natagarh
               </footer>
             </blockquote>
           </div>
         </div>
 
-        {/* Right Column: Sholapith Kora Silk Typography + Sindoor Crimson Stats + Alpona Border */}
+        {/* Right Column: Sholapith Kora Silk Typography + Neutral Stats + Alpona Border */}
         <div
           data-about-reveal
           data-gsap-animate
@@ -182,10 +186,10 @@ export function AboutSection() {
           <dl className="mt-8 grid grid-cols-1 gap-5 min-[360px]:grid-cols-3 min-[360px]:gap-2 sm:mt-10 sm:gap-6">
             {ABOUT_STATS.map((stat) => (
               <div key={stat.label} className="flex flex-col gap-1.5">
-                <dt className="order-2 text-xs font-semibold tracking-[0.04em] text-[#145937] uppercase sm:tracking-[0.08em]">
+                <dt className="order-2 text-xs font-semibold tracking-[0.04em] text-[#5c484c] uppercase sm:tracking-[0.08em]">
                   {stat.label}
                 </dt>
-                <dd className="order-1 font-display whitespace-nowrap text-2xl leading-none font-medium text-[#9e1120] tabular-nums min-[430px]:text-3xl sm:text-4xl">
+                <dd className="order-1 font-display whitespace-nowrap text-2xl leading-none font-medium text-[#1a1214] tabular-nums min-[430px]:text-3xl sm:text-4xl">
                   {stat.value}
                 </dd>
               </div>
@@ -194,8 +198,8 @@ export function AboutSection() {
 
           <AlponaDivider
             className="mt-8 sm:mt-10"
-            accentClassName="text-[#9e1120]"
-            lineClassName="bg-[#9e1120]/25"
+            accentClassName="text-[#1a1214]/45"
+            lineClassName="bg-[#1a1214]/15"
           />
         </div>
       </div>

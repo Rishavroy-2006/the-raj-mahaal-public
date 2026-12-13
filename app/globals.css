@@ -1,17 +1,23 @@
 @import "tailwindcss";
 
 :root {
+  /* Neutrals */
   --obsidian: #120c0e;
   --espresso: #1b1013;
   --surface-elevated: #27181c;
-  --burgundy: #7f0c18;
-  --burgundy-bright: #9e1120;
   --ivory: #fbf8f1;
   --cream: #f3ecdd;
   --stone: #c9bcb0;
-  --gold: #c8962c;
-  --gold-light: #edd38c;
-  --danger-light: #fda4af;
+
+  /* 1. Interactive Colour (Burnished Gold) */
+  --interactive: #d4af37;
+  --interactive-hover: #edd38c;
+  --interactive-dark-ink: #edd38c;
+  --interactive-light-ink: #7d5608;
+
+  /* 2. Status Colour (Crimson / Rose for errors, alerts, required & broken states) */
+  --status-light: #9f1239;
+  --status-dark: #fda4af;
 }
 
 @theme inline {
@@ -22,14 +28,17 @@
   --color-obsidian: var(--obsidian);
   --color-espresso: var(--espresso);
   --color-surface-elevated: var(--surface-elevated);
-  --color-burgundy: var(--burgundy);
-  --color-burgundy-bright: var(--burgundy-bright);
   --color-ivory: var(--ivory);
   --color-cream: var(--cream);
   --color-stone: var(--stone);
-  --color-gold: var(--gold);
-  --color-gold-light: var(--gold-light);
-  --color-danger-light: var(--danger-light);
+
+  --color-interactive: var(--interactive);
+  --color-interactive-hover: var(--interactive-hover);
+  --color-interactive-dark-ink: var(--interactive-dark-ink);
+  --color-interactive-light-ink: var(--interactive-light-ink);
+
+  --color-status-light: var(--status-light);
+  --color-status-dark: var(--status-dark);
 }
 
 html {
@@ -39,8 +48,8 @@ html {
   scroll-padding-top: 5rem;
   background-color: var(--obsidian);
   color: var(--ivory);
-  caret-color: var(--gold-light);
-  scrollbar-color: rgba(237, 211, 140, 0.35) var(--obsidian);
+  caret-color: var(--interactive-dark-ink);
+  scrollbar-color: rgba(201, 188, 176, 0.3) var(--obsidian);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -60,29 +69,25 @@ body {
 }
 
 ::selection {
-  background-color: var(--burgundy);
-  color: var(--gold-light);
+  background-color: var(--surface-elevated);
+  color: var(--ivory);
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-.gold-hairline {
-  border-color: rgba(212, 175, 55, 0.28);
-}
-
-.burgundy-hairline {
-  border-color: rgba(237, 211, 140, 0.24);
+.neutral-hairline {
+  border-color: rgba(251, 248, 241, 0.14);
 }
 
 .focus-dark:focus-visible {
-  outline: 2px solid var(--gold-light);
+  outline: 2px solid var(--interactive-dark-ink);
   outline-offset: 2px;
 }
 
 .focus-light:focus-visible {
-  outline: 2px solid var(--burgundy);
+  outline: 2px solid var(--interactive-light-ink);
   outline-offset: 2px;
 }
 
@@ -93,27 +98,28 @@ body {
     letter-spacing: -0.02em;
   }
 
+  /* Unified primary interactive CTA across dark & light surfaces */
   .btn-square {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
     border-radius: 0;
-    background-color: #ffffff;
-    color: #121212;
+    background-color: var(--interactive);
+    color: var(--obsidian);
     font-weight: 600;
     white-space: nowrap;
     transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
   }
 
   .btn-square:hover {
-    background-color: var(--gold-light);
-    color: #120c0e;
+    background-color: var(--interactive-hover);
+    color: var(--obsidian);
   }
 
   .grain-dark {
     background-image: radial-gradient(
-      rgba(237, 211, 140, 0.032) 1px,
+      rgba(251, 248, 241, 0.028) 1px,
       transparent 0
     );
     background-size: 4px 4px;
@@ -130,7 +136,7 @@ body {
     right: 0.25rem;
     bottom: 0.5rem;
     height: 1px;
-    background-color: var(--gold-light);
+    background-color: var(--interactive-dark-ink);
     transform: scaleX(0);
     transform-origin: left center;
     transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -164,7 +170,6 @@ body {
   }
 }
 
-/* Reduced motion: disable decorative non-scroll spatial effects while preserving scroll-scrubbed horizontal gallery */
 @media (prefers-reduced-motion: reduce) {
   [data-gsap-decorative] {
     transform: none !important;
@@ -188,9 +193,9 @@ body {
 .gallery-skeleton {
   background: linear-gradient(
     105deg,
-    #1a1412 20%,
-    rgba(212, 175, 55, 0.16) 48%,
-    #1a1412 75%
+    #1b1013 20%,
+    rgba(251, 248, 241, 0.08) 48%,
+    #1b1013 75%
   );
   background-size: 200% 100%;
   animation: galleryShimmer 1.6s ease-in-out infinite;

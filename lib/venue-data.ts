@@ -79,7 +79,7 @@ export const VENUE_INFO = {
     secondaryPhoneHref: "tel:+916290338181",
     instagramHandle: "@therajmahaal",
     instagramUrl: "https://www.instagram.com/therajmahaal/",
-    facebookUrl: "https://www.facebook.com/people/The-Raj-Mahaal/61586335487117/",
+    facebookUrl: "https://www.facebook.com/therajmahaal",
   },
   hours: {
     bookingWindow: "7:00 AM – 2:00 AM",

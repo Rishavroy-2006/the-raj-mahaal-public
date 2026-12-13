@@ -9,15 +9,36 @@ import {
 import { InquiryProvider } from "@/components/inquiry/InquiryContext";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { HeroSection } from "@/components/sections/HeroSection";
-import { RealPhotoGallery } from "@/components/sections/RealPhotoGallery";
-import { EventsShowcaseSection } from "@/components/sections/EventsShowcaseSection";
 import { FaqSection } from "@/components/sections/FaqSection";
-import { ContactSection } from "@/components/sections/ContactSection";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { LazyInquiryDrawer } from "@/components/inquiry/LazyInquiryDrawer";
 
 const AboutSection = dynamic(
   () => import("@/components/sections/AboutSection").then((mod) => mod.AboutSection),
+  { ssr: true }
+);
+
+const EventsShowcaseSection = dynamic(
+  () =>
+    import("@/components/sections/EventsShowcaseSection").then(
+      (mod) => mod.EventsShowcaseSection
+    ),
+  { ssr: true }
+);
+
+const RealPhotoGallery = dynamic(
+  () =>
+    import("@/components/sections/RealPhotoGallery").then(
+      (mod) => mod.RealPhotoGallery
+    ),
+  { ssr: true }
+);
+
+const ContactSection = dynamic(
+  () =>
+    import("@/components/sections/ContactSection").then(
+      (mod) => mod.ContactSection
+    ),
   { ssr: true }
 );
 

@@ -77,7 +77,7 @@ export function SiteHeader() {
             <a
               key={link.href}
               href={link.href}
-              className="focus-dark nav-underline inline-flex min-h-11 items-center px-1 text-base font-normal text-white/95 transition-colors hover:text-gold-light"
+              className="focus-dark nav-underline inline-flex min-h-11 items-center px-1 text-base font-normal text-white/95 transition-colors hover:text-interactive-dark-ink"
             >
               {link.label}
             </a>
@@ -91,7 +91,7 @@ export function SiteHeader() {
             aria-controls="mobile-nav-panel"
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="focus-dark inline-flex h-10 w-8 cursor-pointer items-center justify-center text-white transition-colors hover:text-gold-light min-[370px]:h-11 min-[370px]:w-10 lg:hidden"
+            className="focus-dark inline-flex h-10 w-8 cursor-pointer items-center justify-center text-white transition-colors hover:text-interactive-dark-ink min-[370px]:h-11 min-[370px]:w-10 lg:hidden"
           >
             {menuOpen ? (
               <X className="h-5 w-5" weight="bold" aria-hidden="true" />
@@ -129,7 +129,7 @@ export function SiteHeader() {
                 <a
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
-                  className="focus-dark flex min-h-11 items-center px-2 text-base font-medium text-white hover:bg-espresso hover:text-gold-light"
+                  className="focus-dark flex min-h-11 items-center px-2 text-base font-medium text-white hover:bg-espresso hover:text-interactive-dark-ink"
                 >
                   {link.label}
                 </a>
@@ -145,7 +145,7 @@ export function SiteHeader() {
                 number: VENUE_INFO.contact.primaryPhoneDisplay,
               }}
               onClick={() => setMenuOpen(false)}
-              className="focus-dark flex min-h-11 items-center gap-2 text-sm font-semibold text-gold-light"
+              className="focus-dark flex min-h-11 items-center gap-2 text-sm font-semibold text-interactive-dark-ink"
             >
               <Phone className="h-4 w-4 shrink-0" weight="bold" aria-hidden="true" />
               <span className="tabular-nums">

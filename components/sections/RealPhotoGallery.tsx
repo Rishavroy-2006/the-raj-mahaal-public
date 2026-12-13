@@ -20,7 +20,7 @@ import {
   type GalleryPhoto,
 } from "@/lib/venue-data";
 import { trackVenueEvent } from "@/lib/analytics";
-import { GaradPaarTrim } from "@/components/ui/BengaliMotifs";
+import { ensureGsapPlugins, gsap, useGSAP } from "@/lib/gsap";
 
 type ViewportTier = "mobile" | "tablet" | "desktop";
 type ImageLoadStatus = "loading" | "loaded" | "error";
@@ -108,6 +108,7 @@ function GalleryCard({
   return (
     <button
       type="button"
+      data-gallery-tile
       data-photo-id={photo.id}
       data-img-status={effectiveStatus}
       aria-busy={effectiveStatus === "loading"}
@@ -118,7 +119,7 @@ function GalleryCard({
           : `View ${photo.title} in fullscreen`
       }
       style={{ aspectRatio: `${photo.width} / ${photo.height}` }}
-      className="focus-dark group relative block w-full cursor-pointer overflow-hidden rounded-xl border border-white/10 bg-espresso text-left transition-colors duration-300 hover:border-gold-light/60"
+      className="focus-dark group relative block w-full cursor-pointer overflow-hidden rounded-xl border border-white/12 bg-espresso text-left transition-colors duration-300 hover:border-interactive-dark-ink/75"
     >
       {hasSrc && effectiveStatus !== "error" ? (
         <Image
@@ -144,7 +145,7 @@ function GalleryCard({
         >
           <div className="flex flex-1 items-center justify-center">
             <ImageSquare
-              className="h-7 w-7 text-gold-light/45"
+              className="h-7 w-7 text-stone/45"
               weight="duotone"
               aria-hidden="true"
             />
@@ -162,15 +163,15 @@ function GalleryCard({
           className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-espresso/95 p-4 text-center"
         >
           <ImageBroken
-            className="h-7 w-7 text-gold-light"
+            className="h-7 w-7 text-status-dark"
             weight="duotone"
             aria-hidden="true"
           />
-          <p className="text-xs font-semibold text-ivory sm:text-sm">
+          <p className="text-xs font-semibold text-status-dark sm:text-sm">
             Image not loaded
           </p>
           {hasSrc ? (
-            <span className="text-xs text-stone underline-offset-2 group-hover:text-gold-light group-hover:underline">
+            <span className="text-xs text-interactive-dark-ink underline-offset-2 group-hover:underline">
               Click to retry
             </span>
           ) : null}
@@ -189,7 +190,7 @@ function GalleryCard({
             </span>
             <span
               aria-hidden="true"
-              className="hidden h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/20 bg-obsidian/70 text-gold-light transition-colors duration-200 group-hover:border-gold-light group-hover:bg-burgundy group-hover:text-ivory sm:inline-flex"
+              className="hidden h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/20 bg-obsidian/75 text-interactive-dark-ink transition-colors duration-200 group-hover:border-interactive group-hover:bg-interactive group-hover:text-obsidian sm:inline-flex"
             >
               <CornersOut className="h-3.5 w-3.5" weight="bold" />
             </span>
@@ -208,11 +209,68 @@ export function RealPhotoGallery() {
   const [imgLoading, setImgLoading] = useState(false);
   const [imgError, setImgError] = useState(false);
 
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const hasFilteredRef = useRef(false);
   const triggerButtonRef = useRef<HTMLElement | null>(null);
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const backdropMouseDownRef = useRef(false);
   const scrollFrameRef = useRef<HTMLDivElement | null>(null);
+
+  useGSAP(
+    () => {
+      ensureGsapPlugins();
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const root = sectionRef.current;
+        const frame = scrollFrameRef.current;
+        if (!root || !frame) return;
+
+        const tiles = gsap.utils.toArray<HTMLElement>("[data-gallery-tile]", frame);
+        if (tiles.length === 0) return;
+
+        if (hasFilteredRef.current) {
+          gsap.fromTo(
+            tiles,
+            { y: 18, opacity: 0.2, scale: 0.98 },
+            {
+              y: 0,
+              opacity: 1,
+              scale: 1,
+              duration: 0.42,
+              stagger: { amount: 0.26, from: "start" },
+              ease: "power2.out",
+              clearProps: "transform,opacity",
+            }
+          );
+          return;
+        }
+
+        gsap.fromTo(
+          tiles,
+          { y: 26, opacity: 0.25, scale: 0.975 },
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 0.55,
+            stagger: { amount: 0.35, from: "start" },
+            ease: "power2.out",
+            clearProps: "transform,opacity",
+            scrollTrigger: {
+              trigger: frame,
+              start: "top 84%",
+              once: true,
+            },
+          }
+        );
+      });
+
+      return () => mm.revert();
+    },
+    { scope: sectionRef, dependencies: [activeCategory] }
+  );
 
   useEffect(() => {
     const updateTier = () => {
@@ -355,11 +413,11 @@ export function RealPhotoGallery() {
 
   return (
     <section
+      ref={sectionRef}
       id="gallery"
-      className="scroll-mt-16 bg-obsidian pt-20 pb-14 sm:py-20"
+      className="scroll-mt-16 bg-obsidian pt-16 pb-14 sm:py-20"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
-        <GaradPaarTrim className="mb-10 opacity-75" />
         <div className="flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
           <div className="max-w-xl">
             <h2 className="font-display text-balance text-3xl font-medium tracking-tight text-white sm:text-4xl">
@@ -385,14 +443,15 @@ export function RealPhotoGallery() {
                   type="button"
                   aria-pressed={pressed}
                   onClick={() => {
+                    hasFilteredRef.current = true;
                     setActiveCategory(category);
                     setLightboxIndex(null);
                     trackVenueEvent("gallery_filter_change", { category });
                   }}
                   className={`focus-dark inline-flex min-h-10 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-medium transition-colors duration-200 ${
                     pressed
-                      ? "bg-white text-[#121212] shadow-sm"
-                      : "border border-white/15 bg-espresso text-ivory hover:bg-white/10 hover:text-white lg:border-transparent lg:bg-transparent"
+                      ? "bg-interactive text-obsidian shadow-sm"
+                      : "border border-white/15 bg-espresso text-ivory hover:border-interactive-dark-ink/60 hover:text-interactive-dark-ink lg:border-transparent lg:bg-transparent"
                   }`}
                 >
                   {category}
@@ -415,11 +474,11 @@ export function RealPhotoGallery() {
                 className="flex h-full w-full flex-col items-center justify-center gap-3 p-6 text-center"
               >
                 <ImageBroken
-                  className="h-10 w-10 text-gold-light"
+                  className="h-10 w-10 text-status-dark"
                   weight="duotone"
                   aria-hidden="true"
                 />
-                <p className="font-display text-xl font-medium text-ivory">
+                <p className="font-display text-xl font-medium text-status-dark">
                   Images not loaded
                 </p>
                 <p className="max-w-sm text-sm text-stone">
@@ -509,7 +568,7 @@ export function RealPhotoGallery() {
             >
               <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 text-ivory">
                 <div>
-                  <p className="text-xs font-semibold text-gold-light tabular-nums">
+                  <p className="text-xs font-semibold text-stone tabular-nums">
                     {activePhoto.category} · {lightboxIndex + 1} /{" "}
                     {visiblePhotos.length}
                   </p>
@@ -523,7 +582,7 @@ export function RealPhotoGallery() {
                   type="button"
                   onClick={closeLightbox}
                   aria-label="Close photograph viewer"
-                  className="focus-dark inline-flex h-11 w-11 cursor-pointer items-center justify-center border border-white/25 bg-[#0a0a0a] text-ivory transition-colors hover:border-gold-light hover:bg-burgundy"
+                  className="focus-dark inline-flex h-11 w-11 cursor-pointer items-center justify-center border border-white/25 bg-[#0a0a0a] text-interactive-dark-ink transition-colors hover:border-interactive-dark-ink hover:bg-espresso"
                 >
                   <X className="h-5 w-5" weight="bold" aria-hidden="true" />
                 </button>
@@ -536,7 +595,7 @@ export function RealPhotoGallery() {
                     className="gallery-skeleton absolute flex aspect-[4/3] max-h-[65dvh] w-full max-w-3xl flex-col items-center justify-center gap-3 rounded-xl border border-white/15 p-6 text-ivory"
                   >
                     <SpinnerGap
-                      className="h-7 w-7 animate-spin text-gold-light"
+                      className="h-7 w-7 animate-spin text-stone"
                       weight="bold"
                       aria-hidden="true"
                     />
@@ -547,14 +606,14 @@ export function RealPhotoGallery() {
                 {imgError ? (
                   <div
                     role="alert"
-                    className="flex max-w-md flex-col items-center gap-3 border border-white/20 bg-obsidian p-6 text-center text-ivory"
+                    className="flex max-w-md flex-col items-center gap-3 border border-status-dark/45 bg-obsidian p-6 text-center text-ivory"
                   >
                     <WarningCircle
-                      className="h-8 w-8 text-gold-light"
+                      className="h-8 w-8 text-status-dark"
                       weight="bold"
                       aria-hidden="true"
                     />
-                    <p className="text-sm font-medium">Image not loaded</p>
+                    <p className="text-sm font-medium text-status-dark">Image not loaded</p>
                     <p className="text-xs text-stone">
                       Unable to load this photograph preview right now.
                     </p>
@@ -598,7 +657,7 @@ export function RealPhotoGallery() {
                     type="button"
                     onClick={() => stepPhoto(-1)}
                     aria-label="Previous photograph"
-                    className="focus-dark inline-flex min-h-11 cursor-pointer items-center gap-2 border border-white/25 bg-[#0a0a0a] px-4 py-2 text-sm font-semibold text-ivory transition-colors hover:border-gold-light hover:bg-burgundy"
+                    className="focus-dark inline-flex min-h-11 cursor-pointer items-center gap-2 border border-white/25 bg-[#0a0a0a] px-4 py-2 text-sm font-semibold text-interactive-dark-ink transition-colors hover:border-interactive-dark-ink hover:bg-espresso"
                   >
                     <ArrowLeft
                       className="h-4 w-4"
@@ -611,7 +670,7 @@ export function RealPhotoGallery() {
                     type="button"
                     onClick={() => stepPhoto(1)}
                     aria-label="Next photograph"
-                    className="focus-dark inline-flex min-h-11 cursor-pointer items-center gap-2 border border-white/25 bg-[#0a0a0a] px-4 py-2 text-sm font-semibold text-ivory transition-colors hover:border-gold-light hover:bg-burgundy"
+                    className="focus-dark inline-flex min-h-11 cursor-pointer items-center gap-2 border border-white/25 bg-[#0a0a0a] px-4 py-2 text-sm font-semibold text-interactive-dark-ink transition-colors hover:border-interactive-dark-ink hover:bg-espresso"
                   >
                     <span>Next</span>
                     <ArrowRight

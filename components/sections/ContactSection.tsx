@@ -32,7 +32,6 @@ import { TrackedLink } from "@/components/ui/TrackedLink";
 import {
   AlponaDivider,
   AlponaMandala,
-  GaradPaarTrim,
   KalkaCorner,
   ToporMukutDuo,
 } from "@/components/ui/BengaliMotifs";
@@ -72,13 +71,13 @@ const SHORT_FLOOR_LABELS: Record<(typeof FLOOR_OPTIONS)[number], string> = {
 };
 
 const kickerLabelClass =
-  "text-xs font-bold tracking-[0.14em] text-[#7f0c18] uppercase transition-colors group-focus-within:text-[#1a1214]";
+  "text-xs font-bold tracking-[0.14em] text-[#5c484c] uppercase transition-colors group-focus-within:text-[#1a1214]";
 
 const underlineFieldBaseClass =
   "mt-1.5 block min-h-11 w-full rounded-none border-0 border-b-2 bg-transparent px-0 py-2 text-base font-medium text-[#1a1214] placeholder:font-normal placeholder:italic placeholder:text-[#6e5b5f] transition-colors focus:outline-none";
 
 const socialCircleClass =
-  "focus-dark inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#160e10] text-stone transition-colors hover:border-gold-light/55 hover:bg-gold-light/10 hover:text-gold-light";
+  "focus-dark inline-flex h-10 w-10 items-center justify-center rounded-full border border-interactive/45 bg-[#160e10] text-interactive-dark-ink transition-colors hover:border-interactive-dark-ink hover:bg-interactive/15";
 
 export function ContactSection() {
   const [values, setValues] = useState<InquiryFormValues>(INITIAL_VALUES);
@@ -165,7 +164,7 @@ export function ContactSection() {
     setFallbackMessage(result.message);
     setSubmitError(
       result.error ||
-        "Could not reach our online inquiry desk. Please retry or send via WhatsApp."
+      "Could not reach our online inquiry desk. Please retry or send via WhatsApp."
     );
   };
 
@@ -191,11 +190,11 @@ export function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative scroll-mt-16 overflow-hidden border-t border-gold-light/15 bg-[#0e090b] text-ivory"
+      className="relative scroll-mt-16 overflow-hidden bg-[#0e090b] text-ivory"
     >
       {/* Subtle grain paper texture & Bengali Alpona mandala watermark */}
       <div aria-hidden="true" className="grain-dark pointer-events-none absolute inset-0" />
-      <AlponaMandala className="pointer-events-none absolute -bottom-24 -left-24 h-[420px] w-[420px] text-[#edd38c] opacity-[0.06] sm:-left-16" />
+      <AlponaMandala className="pointer-events-none absolute -bottom-24 -left-24 h-[420px] w-[420px] text-ivory opacity-[0.045] sm:-left-16" />
 
       <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 md:px-10 md:py-24 lg:py-28">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
@@ -206,7 +205,7 @@ export function ContactSection() {
               className="font-display text-4xl leading-[0.95] font-normal tracking-[-0.02em] text-ivory min-[375px]:text-5xl sm:text-6xl lg:text-7xl"
             >
               Plan your
-              <span className="mt-1 block text-gold-light">
+              <span className="mt-1 block text-ivory">
                 celebration.
               </span>
             </h2>
@@ -219,21 +218,21 @@ export function ContactSection() {
 
             <div
               aria-hidden="true"
-              className="mt-10 mb-9 h-px w-full bg-gold-light/18"
+              className="mt-10 mb-9 h-px w-full bg-gradient-to-r from-white/22 via-white/12 to-transparent"
             />
 
             {/* Three Contact-Detail Rows */}
             <div className="space-y-7">
               {/* Item 1: Direct Desk */}
               <div className="flex items-start gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold-light/30 bg-[#181012] text-gold-light">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#181012] text-stone">
                   <Phone className="h-5 w-5" weight="regular" aria-hidden="true" />
                 </div>
                 <div>
-                  <p className="text-xs font-bold tracking-[0.18em] text-gold-light/90 uppercase">
+                  <p className="text-xs font-bold tracking-[0.18em] text-stone uppercase">
                     Direct desk
                   </p>
-                  <div className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-base font-medium text-ivory tabular-nums">
+                  <div className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-base font-medium text-interactive-dark-ink tabular-nums">
                     <TrackedLink
                       href={VENUE_INFO.contact.primaryPhoneHref}
                       eventName="tel_click"
@@ -241,11 +240,11 @@ export function ContactSection() {
                         source: "contact-section",
                         number: VENUE_INFO.contact.primaryPhoneDisplay,
                       }}
-                      className="focus-dark inline-flex min-h-11 items-center transition-colors hover:text-gold-light"
+                      className="focus-dark inline-flex min-h-11 items-center transition-colors hover:text-ivory"
                     >
                       {primaryLocalPhone}
                     </TrackedLink>
-                    <span aria-hidden="true" className="text-gold-light/45">
+                    <span aria-hidden="true" className="text-stone/45">
                       ·
                     </span>
                     <TrackedLink
@@ -255,7 +254,7 @@ export function ContactSection() {
                         source: "contact-section-secondary",
                         number: VENUE_INFO.contact.secondaryPhoneDisplay,
                       }}
-                      className="focus-dark inline-flex min-h-11 items-center transition-colors hover:text-gold-light"
+                      className="focus-dark inline-flex min-h-11 items-center transition-colors hover:text-ivory"
                     >
                       {secondaryLocalPhone}
                     </TrackedLink>
@@ -268,11 +267,11 @@ export function ContactSection() {
 
               {/* Item 2: Inspection Visits */}
               <div className="flex items-start gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold-light/30 bg-[#181012] text-gold-light">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#181012] text-stone">
                   <Clock className="h-5 w-5" weight="regular" aria-hidden="true" />
                 </div>
                 <div>
-                  <p className="text-xs font-bold tracking-[0.18em] text-gold-light/90 uppercase">
+                  <p className="text-xs font-bold tracking-[0.18em] text-stone uppercase">
                     Visits & hours
                   </p>
                   <p className="mt-0.5 text-base font-medium text-ivory tabular-nums">
@@ -286,11 +285,11 @@ export function ContactSection() {
 
               {/* Item 3: Location */}
               <div className="flex items-start gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold-light/30 bg-[#181012] text-gold-light">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#181012] text-stone">
                   <MapPinLine className="h-5 w-5" weight="regular" aria-hidden="true" />
                 </div>
                 <div>
-                  <p className="text-xs font-bold tracking-[0.18em] text-gold-light/90 uppercase">
+                  <p className="text-xs font-bold tracking-[0.18em] text-stone uppercase">
                     Palace address
                   </p>
                   <TrackedLink
@@ -299,7 +298,7 @@ export function ContactSection() {
                     rel="noopener noreferrer"
                     eventName="maps_click"
                     eventMeta={{ source: "contact-section" }}
-                    className="focus-dark inline-flex min-h-11 items-center text-base font-medium text-ivory transition-colors hover:text-gold-light"
+                    className="focus-dark inline-flex min-h-11 items-center text-base font-medium text-interactive-dark-ink transition-colors hover:text-ivory"
                   >
                     Sulekhar More, Natagarh, Sodepur
                   </TrackedLink>
@@ -358,38 +357,36 @@ export function ContactSection() {
             </div>
           </div>
 
-          {/* RIGHT COLUMN: Bold Contrasting Laal-Paar Shada Garad Reservation Card */}
+          {/* RIGHT COLUMN: Contrasting Reservation Card */}
           <div className="lg:col-span-7">
             <div className="relative bg-[#fbf8f1] text-[#1a1214] shadow-[0_28px_64px_-20px_rgba(0,0,0,0.92)]">
-              <GaradPaarTrim />
-
               <div className="relative p-6 min-[400px]:p-8 sm:p-10">
                 <div className="absolute top-3 left-3">
-                  <KalkaCorner position="tl" className="text-[#9e1120]/70" />
+                  <KalkaCorner position="tl" className="text-[#1a1214]/35" />
                 </div>
                 <div className="absolute top-3 right-3">
-                  <KalkaCorner position="tr" className="text-[#9e1120]/70" />
+                  <KalkaCorner position="tr" className="text-[#1a1214]/35" />
                 </div>
 
                 <div className="flex flex-col items-center pt-1 text-center">
-                  <ToporMukutDuo className="mb-2 h-11 w-28" />
+                  <ToporMukutDuo className="mb-2 h-11 w-28 text-[#3b2d30]" />
                   <h3 className="font-display text-3xl font-medium tracking-[-0.02em] text-[#1a1214] sm:text-4xl">
                     Reserve your date
                   </h3>
-                  <p className="font-bangla mt-1 text-sm text-[#7f0c18]">
+                  <p className="font-bangla mt-1 text-sm text-[#5c484c]">
                     শুভ আমন্ত্রণ
                   </p>
                   <AlponaDivider
                     className="mx-auto mt-3 max-w-[220px]"
-                    accentClassName="text-[#9e1120]"
-                    lineClassName="bg-[#9e1120]/25"
+                    accentClassName="text-[#1a1214]/45"
+                    lineClassName="bg-[#1a1214]/15"
                   />
                 </div>
 
                 {submittedMessage ? (
                   <div className="mt-7 space-y-6">
-                    <div className="border border-[#9e1120]/25 bg-[#f3ecdd] p-5 sm:p-6">
-                      <p className="text-xs font-bold tracking-[0.16em] text-[#7f0c18] uppercase">
+                    <div className="border border-[#1a1214]/20 bg-[#f3ecdd] p-5 sm:p-6">
+                      <p className="text-xs font-bold tracking-[0.16em] text-[#1a1214] uppercase">
                         Inquiry sent to our booking desk
                       </p>
                       <p className="mt-2 text-sm leading-relaxed text-[#3b2d30]">
@@ -452,7 +449,7 @@ export function ContactSection() {
                           source: "contact_form_confirm",
                           celebration: values.celebrationType,
                         }}
-                        className="focus-light inline-flex min-h-12 items-center justify-center gap-2.5 bg-[#7f0c18] px-7 py-3 text-base font-semibold text-[#fbf8f1] transition-colors hover:bg-[#9e1120]"
+                        className="focus-light inline-flex min-h-12 items-center justify-center gap-2.5 bg-interactive px-7 py-3 text-base font-semibold text-obsidian transition-colors hover:bg-interactive-hover"
                       >
                         <WhatsappLogo className="h-5 w-5" weight="bold" aria-hidden="true" />
                         <span>Send on WhatsApp</span>
@@ -461,11 +458,11 @@ export function ContactSection() {
                       <button
                         type="button"
                         onClick={handleCopySummary}
-                        className="focus-light inline-flex min-h-12 cursor-pointer items-center gap-2 border border-[#1a1214]/25 bg-transparent px-5 py-2.5 text-sm font-semibold text-[#1a1214] transition-colors hover:border-[#7f0c18] hover:text-[#7f0c18]"
+                        className="focus-light inline-flex min-h-12 cursor-pointer items-center gap-2 border border-[#1a1214]/25 bg-transparent px-5 py-2.5 text-sm font-semibold text-[#1a1214] transition-colors hover:border-interactive-light-ink hover:text-interactive-light-ink"
                       >
                         {copied ? (
                           <>
-                            <Check className="h-4 w-4 text-[#7f0c18]" weight="bold" aria-hidden="true" />
+                            <Check className="h-4 w-4 text-interactive-light-ink" weight="bold" aria-hidden="true" />
                             <span>Copied</span>
                           </>
                         ) : (
@@ -479,7 +476,7 @@ export function ContactSection() {
                       <button
                         type="button"
                         onClick={() => setSubmittedMessage(null)}
-                        className="focus-light inline-flex min-h-11 cursor-pointer items-center gap-1.5 px-2 text-sm font-semibold text-[#7f0c18] transition-colors hover:text-[#1a1214]"
+                        className="focus-light inline-flex min-h-11 cursor-pointer items-center gap-1.5 px-2 text-sm font-semibold text-interactive-light-ink transition-colors hover:text-[#1a1214]"
                       >
                         <ArrowLeft className="h-4 w-4" weight="bold" aria-hidden="true" />
                         <span>Edit</span>
@@ -513,9 +510,9 @@ export function ContactSection() {
                     {submitError ? (
                       <div
                         role="alert"
-                        className="border border-[#9f1239]/40 bg-[#9f1239]/10 px-4 py-3 text-sm text-[#1a1214]"
+                        className="border border-status-light/40 bg-status-light/10 px-4 py-3 text-sm text-[#1a1214]"
                       >
-                        <p className="font-semibold text-[#881337]">
+                        <p className="font-semibold text-status-light">
                           {submitError}
                         </p>
                         {whatsappUrl ? (
@@ -529,7 +526,7 @@ export function ContactSection() {
                                 source: "contact_form_fallback",
                                 celebration: values.celebrationType,
                               }}
-                              className="focus-light inline-flex min-h-10 items-center gap-2 bg-[#7f0c18] px-4 py-2 text-xs font-semibold text-[#fbf8f1] transition-colors hover:bg-[#9e1120]"
+                              className="focus-light inline-flex min-h-10 items-center gap-2 bg-interactive px-4 py-2 text-xs font-semibold text-obsidian transition-colors hover:bg-interactive-hover"
                             >
                               <WhatsappLogo className="h-4 w-4" weight="bold" aria-hidden="true" />
                               <span>Send on WhatsApp instead</span>
@@ -544,9 +541,9 @@ export function ContactSection() {
                         ref={errorSummaryRef}
                         tabIndex={-1}
                         role="alert"
-                        className="border border-[#9f1239]/35 bg-[#9f1239]/10 px-4 py-3 text-sm text-[#1a1214] focus:outline-none"
+                        className="border border-status-light/35 bg-status-light/10 px-4 py-3 text-sm text-[#1a1214] focus:outline-none"
                       >
-                        <p className="font-semibold text-[#881337]">
+                        <p className="font-semibold text-status-light">
                           Please check the highlighted fields:
                         </p>
                         <ul className="mt-1 list-disc space-y-0.5 pl-5 text-xs text-[#3b2d30]">
@@ -564,7 +561,7 @@ export function ContactSection() {
                           htmlFor="contact-name"
                           className={kickerLabelClass}
                         >
-                          Name *
+                          Name <span className="text-status-light">*</span>
                         </label>
                         <input
                           id="contact-name"
@@ -577,16 +574,15 @@ export function ContactSection() {
                           onBlur={() => handleFieldBlur("name")}
                           aria-invalid={Boolean(errors.name)}
                           aria-describedby={errors.name ? "contact-name-err" : undefined}
-                          className={`${underlineFieldBaseClass} ${
-                            errors.name
-                              ? "border-[#9f1239]"
-                              : "border-[#1a1214]/25 focus:border-[#9e1120]"
-                          }`}
+                          className={`${underlineFieldBaseClass} ${errors.name
+                            ? "border-status-light"
+                            : "border-[#1a1214]/25 focus:border-interactive-light-ink"
+                            }`}
                         />
                         {errors.name ? (
                           <p
                             id="contact-name-err"
-                            className="mt-1.5 text-xs font-semibold text-[#9f1239]"
+                            className="mt-1.5 text-xs font-semibold text-status-light"
                           >
                             {errors.name}
                           </p>
@@ -598,7 +594,7 @@ export function ContactSection() {
                           htmlFor="contact-phone"
                           className={kickerLabelClass}
                         >
-                          Phone / WhatsApp *
+                          Phone / WhatsApp <span className="text-status-light">*</span>
                         </label>
                         <input
                           id="contact-phone"
@@ -612,16 +608,15 @@ export function ContactSection() {
                           onBlur={() => handleFieldBlur("phone")}
                           aria-invalid={Boolean(errors.phone)}
                           aria-describedby={errors.phone ? "contact-phone-err" : undefined}
-                          className={`${underlineFieldBaseClass} tabular-nums ${
-                            errors.phone
-                              ? "border-[#9f1239]"
-                              : "border-[#1a1214]/25 focus:border-[#9e1120]"
-                          }`}
+                          className={`${underlineFieldBaseClass} tabular-nums ${errors.phone
+                            ? "border-status-light"
+                            : "border-[#1a1214]/25 focus:border-interactive-light-ink"
+                            }`}
                         />
                         {errors.phone ? (
                           <p
                             id="contact-phone-err"
-                            className="mt-1.5 text-xs font-semibold text-[#9f1239]"
+                            className="mt-1.5 text-xs font-semibold text-status-light"
                           >
                             {errors.phone}
                           </p>
@@ -649,16 +644,15 @@ export function ContactSection() {
                           onBlur={() => handleFieldBlur("email")}
                           aria-invalid={Boolean(errors.email)}
                           aria-describedby={errors.email ? "contact-email-err" : undefined}
-                          className={`${underlineFieldBaseClass} ${
-                            errors.email
-                              ? "border-[#9f1239]"
-                              : "border-[#1a1214]/25 focus:border-[#9e1120]"
-                          }`}
+                          className={`${underlineFieldBaseClass} ${errors.email
+                            ? "border-status-light"
+                            : "border-[#1a1214]/25 focus:border-interactive-light-ink"
+                            }`}
                         />
                         {errors.email ? (
                           <p
                             id="contact-email-err"
-                            className="mt-1.5 text-xs font-semibold text-[#9f1239]"
+                            className="mt-1.5 text-xs font-semibold text-status-light"
                           >
                             {errors.email}
                           </p>
@@ -670,7 +664,7 @@ export function ContactSection() {
                           htmlFor="contact-preferredDate"
                           className={kickerLabelClass}
                         >
-                          Date *
+                          Date <span className="text-status-light">*</span>
                         </label>
                         <input
                           id="contact-preferredDate"
@@ -686,16 +680,15 @@ export function ContactSection() {
                           aria-describedby={
                             errors.preferredDate ? "contact-date-err" : undefined
                           }
-                          className={`${underlineFieldBaseClass} tabular-nums [color-scheme:light] ${
-                            errors.preferredDate
-                              ? "border-[#9f1239]"
-                              : "border-[#1a1214]/25 focus:border-[#9e1120]"
-                          }`}
+                          className={`${underlineFieldBaseClass} tabular-nums [color-scheme:light] ${errors.preferredDate
+                            ? "border-status-light"
+                            : "border-[#1a1214]/25 focus:border-interactive-light-ink"
+                            }`}
                         />
                         {errors.preferredDate ? (
                           <p
                             id="contact-date-err"
-                            className="mt-1.5 text-xs font-semibold text-[#9f1239]"
+                            className="mt-1.5 text-xs font-semibold text-status-light"
                           >
                             {errors.preferredDate}
                           </p>
@@ -710,7 +703,7 @@ export function ContactSection() {
                           htmlFor="contact-celebrationType"
                           className={kickerLabelClass}
                         >
-                          Event *
+                          Event <span className="text-status-light">*</span>
                         </label>
                         <div className="relative mt-1.5">
                           <select
@@ -721,7 +714,7 @@ export function ContactSection() {
                               handleFieldChange("celebrationType", e.target.value)
                             }
                             onBlur={() => handleFieldBlur("celebrationType")}
-                            className={`${underlineFieldBaseClass} !mt-0 cursor-pointer appearance-none border-[#1a1214]/25 pr-8 focus:border-[#9e1120]`}
+                            className={`${underlineFieldBaseClass} !mt-0 cursor-pointer appearance-none border-[#1a1214]/25 pr-8 focus:border-interactive-light-ink`}
                           >
                             {CELEBRATION_OPTIONS.map((opt) => (
                               <option
@@ -734,7 +727,7 @@ export function ContactSection() {
                             ))}
                           </select>
                           <CaretDown
-                            className="pointer-events-none absolute top-1/2 right-1 h-4 w-4 -translate-y-1/2 text-[#7f0c18]"
+                            className="pointer-events-none absolute top-1/2 right-1 h-4 w-4 -translate-y-1/2 text-interactive-light-ink"
                             weight="bold"
                             aria-hidden="true"
                           />
@@ -756,7 +749,7 @@ export function ContactSection() {
                             onChange={(e) =>
                               handleFieldChange("floorOption", e.target.value)
                             }
-                            className={`${underlineFieldBaseClass} !mt-0 cursor-pointer appearance-none border-[#1a1214]/25 pr-8 focus:border-[#9e1120]`}
+                            className={`${underlineFieldBaseClass} !mt-0 cursor-pointer appearance-none border-[#1a1214]/25 pr-8 focus:border-interactive-light-ink`}
                           >
                             {FLOOR_OPTIONS.map((opt) => (
                               <option
@@ -769,7 +762,7 @@ export function ContactSection() {
                             ))}
                           </select>
                           <CaretDown
-                            className="pointer-events-none absolute top-1/2 right-1 h-4 w-4 -translate-y-1/2 text-[#7f0c18]"
+                            className="pointer-events-none absolute top-1/2 right-1 h-4 w-4 -translate-y-1/2 text-interactive-light-ink"
                             weight="bold"
                             aria-hidden="true"
                           />
@@ -801,16 +794,15 @@ export function ContactSection() {
                         onBlur={() => handleFieldBlur("notes")}
                         aria-invalid={Boolean(errors.notes)}
                         aria-describedby={errors.notes ? "contact-notes-err" : undefined}
-                        className={`${underlineFieldBaseClass} ${
-                          errors.notes
-                            ? "border-[#9f1239]"
-                            : "border-[#1a1214]/25 focus:border-[#9e1120]"
-                        }`}
+                        className={`${underlineFieldBaseClass} ${errors.notes
+                          ? "border-status-light"
+                          : "border-[#1a1214]/25 focus:border-interactive-light-ink"
+                          }`}
                       />
                       {errors.notes ? (
                         <p
                           id="contact-notes-err"
-                          className="mt-1.5 text-xs font-semibold text-[#9f1239]"
+                          className="mt-1.5 text-xs font-semibold text-status-light"
                         >
                           {errors.notes}
                         </p>
@@ -826,7 +818,7 @@ export function ContactSection() {
                           onChange={(e) =>
                             setRequestWalkthrough(e.target.checked)
                           }
-                          className="focus-light h-5 w-5 shrink-0 cursor-pointer accent-[#7f0c18]"
+                          className="focus-light h-5 w-5 shrink-0 cursor-pointer accent-interactive"
                         />
                         <span>Include venue tour</span>
                       </label>
@@ -834,7 +826,7 @@ export function ContactSection() {
                       <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="focus-light inline-flex min-h-12 w-full shrink-0 cursor-pointer items-center justify-center gap-2.5 bg-[#7f0c18] px-8 py-3.5 text-base font-semibold tracking-[0.01em] text-[#fbf8f1] transition-colors hover:bg-[#9e1120] disabled:opacity-60 sm:w-auto"
+                        className="focus-light inline-flex min-h-12 w-full shrink-0 cursor-pointer items-center justify-center gap-2.5 bg-interactive px-8 py-3.5 text-base font-semibold tracking-[0.01em] text-obsidian transition-colors hover:bg-interactive-hover disabled:opacity-60 sm:w-auto"
                       >
                         <span>{isSubmitting ? "Sending inquiry..." : "Send inquiry"}</span>
                         <ArrowUpRight
@@ -847,8 +839,6 @@ export function ContactSection() {
                   </form>
                 )}
               </div>
-
-              <GaradPaarTrim />
             </div>
           </div>
         </div>

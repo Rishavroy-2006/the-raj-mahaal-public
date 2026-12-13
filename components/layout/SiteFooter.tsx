@@ -15,7 +15,7 @@ const FOOTER_LINKS = [
 export function SiteFooter() {
   return (
     <footer className="bg-[#0a0607] text-stone">
-      <GaradPaarTrim />
+      <GaradPaarTrim className="text-ivory" />
       <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 md:px-10 md:py-14">
         {/* Upper row: Brand crest lockup + italic serif tagline & clean anchor links */}
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
@@ -29,7 +29,8 @@ export function SiteFooter() {
                 alt="The Raj Mahaal crest"
                 width={36}
                 height={36}
-                className="h-9 w-9 shrink-0 rounded-full border border-gold-light/35 object-contain"
+                loading="lazy"
+                className="h-9 w-9 shrink-0 rounded-full border border-white/20 object-contain"
               />
               <span className="font-display text-lg font-medium tracking-[0.04em] text-ivory">
                 {VENUE_INFO.officialName}
@@ -50,7 +51,7 @@ export function SiteFooter() {
               <a
                 key={link.href}
                 href={link.href}
-                className="focus-dark inline-flex min-h-11 items-center px-1.5 text-stone transition-colors hover:text-gold-light"
+                className="focus-dark inline-flex min-h-11 items-center px-1.5 text-interactive-dark-ink transition-colors hover:text-ivory"
               >
                 {link.label}
               </a>
@@ -61,7 +62,7 @@ export function SiteFooter() {
               rel="noopener noreferrer"
               eventName="maps_click"
               eventMeta={{ source: "footer" }}
-              className="focus-dark inline-flex min-h-11 items-center px-1.5 text-stone transition-colors hover:text-gold-light"
+              className="focus-dark inline-flex min-h-11 items-center px-1.5 text-interactive-dark-ink transition-colors hover:text-ivory"
             >
               Directions
             </TrackedLink>
@@ -69,12 +70,16 @@ export function SiteFooter() {
         </div>
 
         {/* Lower bar: subtle top hairline with copyright & tracked uppercase location micro-tagline */}
-        <div className="mt-8 flex flex-col justify-between gap-3 border-t border-ivory/12 pt-6 sm:flex-row sm:items-center">
+        <div
+          aria-hidden="true"
+          className="mt-8 h-px w-full bg-gradient-to-r from-white/18 via-white/10 to-transparent"
+        />
+        <div className="flex flex-col justify-between gap-3 pt-6 sm:flex-row sm:items-center">
           <p className="text-xs text-stone/85">
             © {new Date().getFullYear()} {VENUE_INFO.officialName}. All rights
             reserved.
           </p>
-          <p className="text-xs font-bold tracking-[0.22em] text-gold-light/85 uppercase">
+          <p className="text-xs font-bold tracking-[0.22em] text-stone/80 uppercase">
             SULEKHAR MORE · NATAGARH · SODEPUR · KOLKATA
           </p>
         </div>

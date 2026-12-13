@@ -4,7 +4,7 @@ import React, { useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight } from "@phosphor-icons/react";
 import { QuoteTriggerButton } from "@/components/inquiry/QuoteTriggerButton";
-import { ensureGsapPlugins, gsap, useGSAP } from "@/lib/gsap";
+import { ensureGsapPlugins, gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { CELEBRATION_OPTIONS } from "@/lib/inquiry";
 
 interface AttractionItem {
@@ -345,7 +345,11 @@ export function EventsShowcaseSection() {
         });
       });
 
-      return () => mm.revert();
+      const rafId = requestAnimationFrame(() => ScrollTrigger.refresh());
+      return () => {
+        cancelAnimationFrame(rafId);
+        mm.revert();
+      };
     },
     { scope: sectionRef }
   );
@@ -355,7 +359,7 @@ export function EventsShowcaseSection() {
       ref={sectionRef}
       id="events"
       aria-labelledby="events-heading"
-      className="scroll-mt-20 border-t border-gold-light/12 bg-[#160f11] pt-16 pb-14 text-ivory sm:py-24"
+      className="scroll-mt-20 bg-[#160f11] pt-16 pb-14 text-ivory sm:py-24"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
@@ -385,7 +389,7 @@ export function EventsShowcaseSection() {
                 ))}
                 <span
                   data-type-cursor
-                  className="ml-1.5 inline-block h-[0.76em] w-[2px] translate-y-[0.06em] bg-gold-light"
+                  className="ml-1.5 inline-block h-[0.76em] w-[2px] translate-y-[0.06em] bg-ivory/75"
                 />
               </span>
             </h2>
@@ -409,18 +413,16 @@ export function EventsShowcaseSection() {
                     data-ledger-row
                     aria-pressed={isSelected}
                     onClick={() => setSelectedEventId(ev.id)}
-                    className={`focus-dark group flex w-full cursor-pointer items-baseline justify-between gap-3 border-b py-3 text-left transition-colors sm:py-3.5 ${
-                      isSelected
-                        ? "border-gold-light/65"
-                        : "border-white/12 hover:border-gold-light/40"
-                    }`}
+                    className={`focus-dark group flex w-full cursor-pointer items-baseline justify-between gap-3 border-b py-3 text-left transition-colors sm:py-3.5 ${isSelected
+                      ? "border-interactive-dark-ink"
+                      : "border-white/15 hover:border-interactive-dark-ink/60"
+                      }`}
                   >
                     <span
-                      className={`font-display text-base font-medium transition-colors min-[390px]:text-lg sm:text-xl ${
-                        isSelected
-                          ? "text-gold-light"
-                          : "text-ivory group-hover:text-gold-light"
-                      }`}
+                      className={`font-display text-base font-medium transition-colors min-[390px]:text-lg sm:text-xl ${isSelected
+                        ? "text-interactive-dark-ink"
+                        : "text-ivory group-hover:text-interactive-dark-ink"
+                        }`}
                     >
                       {ev.name}
                     </span>
@@ -444,9 +446,8 @@ export function EventsShowcaseSection() {
               {MOBILE_EVENT_COLUMNS.map((column, colIdx) => (
                 <div
                   key={colIdx}
-                  className={`flex min-w-0 flex-1 flex-col gap-3 ${
-                    colIdx === 1 ? "mt-5" : ""
-                  }`}
+                  className={`flex min-w-0 flex-1 flex-col gap-3 ${colIdx === 1 ? "mt-5" : ""
+                    }`}
                 >
                   {column.map((item) => (
                     <figure
@@ -483,9 +484,8 @@ export function EventsShowcaseSection() {
                 <div
                   key={colIdx}
                   data-parallax-col
-                  className={`flex min-w-0 flex-1 flex-col gap-4 lg:gap-5 ${
-                    colIdx === 1 ? "mt-6" : colIdx === 2 ? "mt-10" : ""
-                  }`}
+                  className={`flex min-w-0 flex-1 flex-col gap-4 lg:gap-5 ${colIdx === 1 ? "mt-6" : colIdx === 2 ? "mt-10" : ""
+                    }`}
                 >
                   {column.map((item) => (
                     <figure
@@ -516,29 +516,29 @@ export function EventsShowcaseSection() {
               ))}
             </div>
 
-            {/* Realistic Bengali Sholapith & Laal-Paar Garad Scroll unrolling from the right */}
+            {/* Neutral Scroll Banner unrolling from the right */}
             <div
               data-scroll-wrapper
               className="mt-7 overflow-x-clip py-3 sm:mt-8"
             >
               <div className="relative flex items-stretch">
-                {/* Left Rolled Brass & Mahogany Spindle */}
+                {/* Left Rolled Spindle */}
                 <div
                   data-scroll-left-roller
                   aria-hidden="true"
-                  className="relative z-20 -my-2.5 flex w-4 shrink-0 flex-col items-center justify-between rounded-full bg-gradient-to-r from-[#694a15] via-[#edd38c] to-[#8c6825] shadow-[4px_0_14px_-2px_rgba(26,18,20,0.55),0_12px_26px_-6px_rgba(0,0,0,0.9)]"
+                  className="relative z-20 -my-2.5 flex w-4 shrink-0 flex-col items-center justify-between rounded-full bg-gradient-to-r from-[#27181c] via-[#5c484c] to-[#27181c] shadow-[4px_0_14px_-2px_rgba(26,18,20,0.55),0_12px_26px_-6px_rgba(0,0,0,0.9)]"
                 >
-                  <span className="h-3 w-5 rounded-full bg-gradient-to-b from-[#f7e5ad] to-[#8c6d2c] shadow-sm ring-1 ring-[#4a320f]/60" />
-                  <span className="h-3 w-5 rounded-full bg-gradient-to-b from-[#f7e5ad] to-[#8c6d2c] shadow-sm ring-1 ring-[#4a320f]/60" />
+                  <span className="h-3 w-5 rounded-full bg-gradient-to-b from-[#e5dfd0] to-[#6e5b5f] shadow-sm ring-1 ring-[#1a1214]/50" />
+                  <span className="h-3 w-5 rounded-full bg-gradient-to-b from-[#e5dfd0] to-[#6e5b5f] shadow-sm ring-1 ring-[#1a1214]/50" />
                 </div>
 
                 {/* Clean Contrasting Parchment Scroll */}
                 <div
                   data-scroll-sheet
                   style={{ transformOrigin: "right center" }}
-                  className="relative z-10 -mx-1 flex-1 border-y border-[#8c6d2c]/55 bg-[linear-gradient(90deg,#ddd2bc_0%,#f5efe2_6%,#fbf8f1_16%,#ffffff_50%,#fbf8f1_84%,#f5efe2_94%,#dad0ba_100%)] px-2 py-2 text-[#1a1214] shadow-[inset_0_10px_18px_-12px_rgba(26,18,20,0.28),inset_0_-10px_18px_-12px_rgba(26,18,20,0.28),0_22px_48px_-16px_rgba(0,0,0,0.85)]"
+                  className="relative z-10 -mx-1 flex-1 border-y border-[#1a1214]/25 bg-[linear-gradient(90deg,#ddd2bc_0%,#f5efe2_6%,#fbf8f1_16%,#ffffff_50%,#fbf8f1_84%,#f5efe2_94%,#dad0ba_100%)] px-2 py-2 text-[#1a1214] shadow-[inset_0_10px_18px_-12px_rgba(26,18,20,0.28),inset_0_-10px_18px_-12px_rgba(26,18,20,0.28),0_22px_48px_-16px_rgba(0,0,0,0.85)]"
                 >
-                  <div className="border border-[#7f0c18]/20 px-4 py-4 sm:px-6 sm:py-5">
+                  <div className="border border-[#1a1214]/15 px-4 py-4 sm:px-6 sm:py-5">
                     <div
                       data-scroll-content
                       className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center sm:gap-6"
@@ -550,7 +550,7 @@ export function EventsShowcaseSection() {
                       <QuoteTriggerButton
                         celebrationType={activeEvent.inquiryValue}
                         source="events-scroll-banner"
-                        className="focus-light inline-flex min-h-11 w-full shrink-0 cursor-pointer items-center justify-center gap-2 border border-[#7f0c18] bg-[#7f0c18] px-5 py-3 text-sm font-semibold tracking-[0.02em] text-[#fbf8f1] shadow-sm transition-colors hover:bg-[#9e1120] sm:w-auto"
+                        className="focus-light inline-flex min-h-11 w-full shrink-0 cursor-pointer items-center justify-center gap-2 bg-interactive px-5 py-3 text-sm font-semibold tracking-[0.02em] text-obsidian shadow-sm transition-colors hover:bg-interactive-hover sm:w-auto"
                       >
                         <span>Customise your booking</span>
                         <ArrowUpRight
@@ -563,13 +563,13 @@ export function EventsShowcaseSection() {
                   </div>
                 </div>
 
-                {/* Right Fixed Brass & Mahogany Spindle */}
+                {/* Right Fixed Spindle */}
                 <div
                   aria-hidden="true"
-                  className="relative z-20 -my-2.5 flex w-4 shrink-0 flex-col items-center justify-between rounded-full bg-gradient-to-r from-[#8c6825] via-[#edd38c] to-[#694a15] shadow-[-4px_0_14px_-2px_rgba(26,18,20,0.55),0_12px_26px_-6px_rgba(0,0,0,0.9)]"
+                  className="relative z-20 -my-2.5 flex w-4 shrink-0 flex-col items-center justify-between rounded-full bg-gradient-to-r from-[#5c484c] via-[#8d7b7e] to-[#27181c] shadow-[-4px_0_14px_-2px_rgba(26,18,20,0.55),0_12px_26px_-6px_rgba(0,0,0,0.9)]"
                 >
-                  <span className="h-3 w-5 rounded-full bg-gradient-to-b from-[#f7e5ad] to-[#8c6d2c] shadow-sm ring-1 ring-[#4a320f]/60" />
-                  <span className="h-3 w-5 rounded-full bg-gradient-to-b from-[#f7e5ad] to-[#8c6d2c] shadow-sm ring-1 ring-[#4a320f]/60" />
+                  <span className="h-3 w-5 rounded-full bg-gradient-to-b from-[#e5dfd0] to-[#6e5b5f] shadow-sm ring-1 ring-[#1a1214]/50" />
+                  <span className="h-3 w-5 rounded-full bg-gradient-to-b from-[#e5dfd0] to-[#6e5b5f] shadow-sm ring-1 ring-[#1a1214]/50" />
                 </div>
               </div>
             </div>

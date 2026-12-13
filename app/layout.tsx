@@ -35,8 +35,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title:
-    "THE RAJ MAHAAL | Dual-Floor AC Banquet Hall in Sodepur, Kolkata",
+  title: "The Raj Mahaal",
   description:
     "Luxury dual-floor fully air-conditioned banquet palace at Sulekhar More, Natagarh, Sodepur (~5 mins from Sodepur Station & BT Road). Comfortable for 400–450 guests (up to ~500 max) with 7:00 AM – 2:00 AM full-day booking access.",
   keywords: [
@@ -119,7 +118,7 @@ export default function RootLayout({
       <body className="min-h-dvh bg-obsidian text-ivory antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-sm focus:bg-burgundy focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-gold-light"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-sm focus:bg-interactive focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-obsidian"
         >
           Skip to main content
         </a>
