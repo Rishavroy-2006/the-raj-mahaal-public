@@ -54,7 +54,7 @@ export function SiteHeader() {
       >
         <a
           href="#top"
-          className="focus-dark flex shrink-0 items-center gap-1.5 pr-1 transition-opacity hover:opacity-90 min-[370px]:gap-2 sm:gap-3"
+          className="focus-dark flex shrink-0 items-center gap-1.5 pr-1 transition-opacity hover:opacity-90 active:opacity-75 min-[370px]:gap-2 sm:gap-3"
         >
           <Image
             src="/brand/logo-crest.png"
@@ -77,7 +77,7 @@ export function SiteHeader() {
             <a
               key={link.href}
               href={link.href}
-              className="focus-dark nav-underline inline-flex min-h-11 items-center px-1 text-base font-normal text-white/95 transition-colors hover:text-interactive-dark-ink"
+              className="focus-dark nav-underline inline-flex min-h-11 items-center px-1 text-base font-normal text-white/95 transition-colors hover:text-interactive-dark-ink active:opacity-80"
             >
               {link.label}
             </a>
@@ -91,7 +91,7 @@ export function SiteHeader() {
             aria-controls="mobile-nav-panel"
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="focus-dark inline-flex h-10 w-8 cursor-pointer items-center justify-center text-white transition-colors hover:text-interactive-dark-ink min-[370px]:h-11 min-[370px]:w-10 lg:hidden"
+            className="focus-dark inline-flex h-10 w-8 cursor-pointer items-center justify-center text-white transition-[color,transform] duration-150 hover:text-interactive-dark-ink active:scale-95 min-[370px]:h-11 min-[370px]:w-10 lg:hidden"
           >
             {menuOpen ? (
               <X className="h-5 w-5" weight="bold" aria-hidden="true" />
@@ -129,7 +129,7 @@ export function SiteHeader() {
                 <a
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
-                  className="focus-dark flex min-h-11 items-center px-2 text-base font-medium text-white hover:bg-espresso hover:text-interactive-dark-ink"
+                  className="focus-dark flex min-h-11 items-center px-2 text-base font-medium text-white transition-colors hover:bg-espresso hover:text-interactive-dark-ink active:opacity-80"
                 >
                   {link.label}
                 </a>
@@ -145,7 +145,7 @@ export function SiteHeader() {
                 number: VENUE_INFO.contact.primaryPhoneDisplay,
               }}
               onClick={() => setMenuOpen(false)}
-              className="focus-dark flex min-h-11 items-center gap-2 text-sm font-semibold text-interactive-dark-ink"
+              className="focus-dark flex min-h-11 items-center gap-2 text-sm font-semibold text-interactive-dark-ink transition-colors hover:text-ivory active:opacity-80"
             >
               <Phone className="h-4 w-4 shrink-0" weight="bold" aria-hidden="true" />
               <span className="tabular-nums">

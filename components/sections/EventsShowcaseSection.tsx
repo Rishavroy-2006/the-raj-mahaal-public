@@ -413,7 +413,7 @@ export function EventsShowcaseSection() {
                     data-ledger-row
                     aria-pressed={isSelected}
                     onClick={() => setSelectedEventId(ev.id)}
-                    className={`focus-dark group flex w-full cursor-pointer items-baseline justify-between gap-3 border-b py-3 text-left transition-colors sm:py-3.5 ${isSelected
+                    className={`focus-dark group flex w-full cursor-pointer items-baseline justify-between gap-3 border-b py-3 text-left transition-[border-color,transform] duration-150 active:scale-[0.99] sm:py-3.5 ${isSelected
                       ? "border-interactive-dark-ink"
                       : "border-white/15 hover:border-interactive-dark-ink/60"
                       }`}
@@ -550,7 +550,7 @@ export function EventsShowcaseSection() {
                       <QuoteTriggerButton
                         celebrationType={activeEvent.inquiryValue}
                         source="events-scroll-banner"
-                        className="focus-light inline-flex min-h-11 w-full shrink-0 cursor-pointer items-center justify-center gap-2 bg-interactive px-5 py-3 text-sm font-semibold tracking-[0.02em] text-obsidian shadow-sm transition-colors hover:bg-interactive-hover sm:w-auto"
+                        className="focus-light inline-flex min-h-11 w-full shrink-0 cursor-pointer items-center justify-center gap-2 bg-interactive px-5 py-3 text-sm font-semibold tracking-[0.02em] text-obsidian shadow-sm transition-[background-color,transform] duration-150 hover:bg-interactive-hover active:scale-[0.985] active:bg-[#c8962c] sm:w-auto"
                       >
                         <span>Customise your booking</span>
                         <ArrowUpRight

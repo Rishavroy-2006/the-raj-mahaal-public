@@ -24,7 +24,7 @@ const HERO_WA_URL = buildWhatsAppUrl(
 );
 
 const HERO_SOCIAL_BTN =
-  "focus-dark inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-interactive-dark-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-interactive-dark-ink hover:bg-interactive/20";
+  "focus-dark inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-interactive-dark-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-interactive-dark-ink hover:bg-interactive/20 active:scale-95";
 
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement | null>(null);

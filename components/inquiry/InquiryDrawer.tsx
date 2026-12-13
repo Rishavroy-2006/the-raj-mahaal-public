@@ -86,6 +86,7 @@ function InquiryDrawerInner({
   const [honeypot, setHoneypot] = useState("");
   const [confirmDiscard, setConfirmDiscard] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState<string | null>(null);
   const [entered, setEntered] = useState(false);
 
   const drawerRef = useRef<HTMLDivElement | null>(null);
@@ -230,12 +231,14 @@ function InquiryDrawerInner({
 
   const handleCopySummary = async () => {
     if (!submittedMessage) return;
+    setCopyError(null);
     try {
       await navigator.clipboard.writeText(submittedMessage);
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {
       setCopied(false);
+      setCopyError("Clipboard blocked — copy the WhatsApp summary manually.");
     }
   };
 
@@ -284,9 +287,10 @@ function InquiryDrawerInner({
           </div>
           <button
             type="button"
+            disabled={isSubmitting}
             onClick={attemptClose}
             aria-label="Close inquiry drawer"
-            className="focus-dark inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center border border-white/20 text-interactive-dark-ink transition-colors hover:border-interactive-dark-ink"
+            className="focus-dark inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center border border-white/20 text-interactive-dark-ink transition-all duration-150 hover:border-interactive-dark-ink active:scale-95 disabled:cursor-not-allowed disabled:opacity-45"
           >
             <X className="h-5 w-5" weight="bold" aria-hidden="true" />
           </button>
@@ -323,7 +327,7 @@ function InquiryDrawerInner({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="focus-dark min-h-11 cursor-pointer border border-white/25 bg-obsidian px-4 py-2 text-sm font-semibold text-interactive-dark-ink hover:border-interactive-dark-ink"
+                  className="focus-dark min-h-11 cursor-pointer border border-white/25 bg-obsidian px-4 py-2 text-sm font-semibold text-interactive-dark-ink transition-all duration-150 hover:border-interactive-dark-ink active:scale-[0.98]"
                 >
                   Discard & close
                 </button>
@@ -402,7 +406,7 @@ function InquiryDrawerInner({
                   <button
                     type="button"
                     onClick={handleCopySummary}
-                    className="focus-dark inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 border border-white/25 bg-obsidian px-4 py-2 text-sm font-semibold text-interactive-dark-ink hover:border-interactive-dark-ink hover:bg-surface-elevated"
+                    className="focus-dark inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 border border-white/25 bg-obsidian px-4 py-2 text-sm font-semibold text-interactive-dark-ink transition-all duration-150 hover:border-interactive-dark-ink hover:bg-surface-elevated active:scale-[0.98]"
                   >
                     {copied ? (
                       <>
@@ -420,11 +424,16 @@ function InquiryDrawerInner({
                   <button
                     type="button"
                     onClick={() => setSubmittedMessage(null)}
-                    className="focus-dark inline-flex min-h-11 cursor-pointer items-center justify-center border border-white/15 bg-surface-elevated px-4 py-2 text-sm font-semibold text-interactive-dark-ink hover:border-interactive-dark-ink"
+                    className="focus-dark inline-flex min-h-11 cursor-pointer items-center justify-center border border-white/15 bg-surface-elevated px-4 py-2 text-sm font-semibold text-interactive-dark-ink transition-all duration-150 hover:border-interactive-dark-ink active:scale-[0.98]"
                   >
                     Edit details
                   </button>
                 </div>
+                {copyError ? (
+                  <p role="alert" className="text-xs font-medium text-status-dark">
+                    {copyError}
+                  </p>
+                ) : null}
               </div>
             </div>
           ) : (
@@ -503,7 +512,7 @@ function InquiryDrawerInner({
                             <button
                               type="button"
                               onClick={() => focusFieldById(fieldKey)}
-                              className="cursor-pointer text-left font-medium text-interactive-dark-ink underline underline-offset-2"
+                              className="focus-dark cursor-pointer text-left font-medium text-interactive-dark-ink underline underline-offset-2 transition-colors hover:text-ivory active:opacity-80"
                             >
                               {FIELD_LABELS[fieldKey]}: {errors[fieldKey]}
                             </button>
@@ -533,6 +542,7 @@ function InquiryDrawerInner({
                     name="name"
                     type="text"
                     required
+                    disabled={isSubmitting}
                     autoComplete="name"
                     placeholder="Ananya Chatterjee"
                     value={values.name}
@@ -540,7 +550,9 @@ function InquiryDrawerInner({
                     onBlur={() => handleFieldBlur("name")}
                     aria-invalid={Boolean(errors.name)}
                     aria-describedby={errors.name ? "inquiry-name-err" : undefined}
-                    className="focus-dark mt-1.5 block min-h-12 w-full border border-white/18 bg-[#201418] px-3.5 py-2.5 text-base text-ivory placeholder:text-stone/60 focus:border-interactive-dark-ink"
+                    className={`focus-dark mt-1.5 block min-h-12 w-full border bg-[#201418] px-3.5 py-2.5 text-base text-ivory placeholder:text-stone/60 transition-colors focus:border-interactive-dark-ink disabled:cursor-not-allowed disabled:opacity-55 ${
+                      errors.name ? "border-status-dark" : "border-white/18 hover:border-white/35"
+                    }`}
                   />
                   {errors.name ? (
                     <p
@@ -567,6 +579,7 @@ function InquiryDrawerInner({
                     type="tel"
                     inputMode="tel"
                     required
+                    disabled={isSubmitting}
                     autoComplete="tel"
                     placeholder="+91 98XXXXXXXX"
                     value={values.phone}
@@ -576,7 +589,9 @@ function InquiryDrawerInner({
                     aria-describedby={
                       errors.phone ? "inquiry-phone-err" : "inquiry-phone-hint"
                     }
-                    className="focus-dark mt-1.5 block min-h-12 w-full border border-white/18 bg-[#201418] px-3.5 py-2.5 text-base text-ivory tabular-nums placeholder:text-stone/60 focus:border-interactive-dark-ink"
+                    className={`focus-dark mt-1.5 block min-h-12 w-full border bg-[#201418] px-3.5 py-2.5 text-base text-ivory tabular-nums placeholder:text-stone/60 transition-colors focus:border-interactive-dark-ink disabled:cursor-not-allowed disabled:opacity-55 ${
+                      errors.phone ? "border-status-dark" : "border-white/18 hover:border-white/35"
+                    }`}
                   />
                   <p id="inquiry-phone-hint" className="mt-1 text-xs text-stone">
                     Enter any 10-digit Indian mobile number (with or without +91).
@@ -604,6 +619,7 @@ function InquiryDrawerInner({
                     id="inquiry-email"
                     name="email"
                     type="email"
+                    disabled={isSubmitting}
                     autoComplete="email"
                     placeholder="ananya@example.com"
                     value={values.email ?? ""}
@@ -611,7 +627,9 @@ function InquiryDrawerInner({
                     onBlur={() => handleFieldBlur("email")}
                     aria-invalid={Boolean(errors.email)}
                     aria-describedby={errors.email ? "inquiry-email-err" : undefined}
-                    className="focus-dark mt-1.5 block min-h-12 w-full border border-white/18 bg-[#201418] px-3.5 py-2.5 text-base text-ivory placeholder:text-stone/60 focus:border-interactive-dark-ink"
+                    className={`focus-dark mt-1.5 block min-h-12 w-full border bg-[#201418] px-3.5 py-2.5 text-base text-ivory placeholder:text-stone/60 transition-colors focus:border-interactive-dark-ink disabled:cursor-not-allowed disabled:opacity-55 ${
+                      errors.email ? "border-status-dark" : "border-white/18 hover:border-white/35"
+                    }`}
                   />
                   {errors.email ? (
                     <p
@@ -644,13 +662,19 @@ function InquiryDrawerInner({
                         id="inquiry-celebrationType"
                         name="celebrationType"
                         required
+                        disabled={isSubmitting}
                         value={values.celebrationType}
                         onChange={(e) =>
                           handleFieldChange("celebrationType", e.target.value)
                         }
                         onBlur={() => handleFieldBlur("celebrationType")}
                         aria-invalid={Boolean(errors.celebrationType)}
-                        className="focus-dark mt-1.5 block min-h-12 w-full cursor-pointer appearance-none border border-white/18 bg-[#201418] py-2.5 pr-9 pl-3.5 text-base text-ivory focus:border-interactive-dark-ink"
+                        aria-describedby={
+                          errors.celebrationType ? "inquiry-celebration-err" : undefined
+                        }
+                        className={`focus-dark mt-1.5 block min-h-12 w-full cursor-pointer appearance-none border bg-[#201418] py-2.5 pr-9 pl-3.5 text-base text-ivory transition-colors focus:border-interactive-dark-ink disabled:cursor-not-allowed disabled:opacity-55 ${
+                          errors.celebrationType ? "border-status-dark" : "border-white/18 hover:border-white/35"
+                        }`}
                       >
                         {CELEBRATION_OPTIONS.map((opt) => (
                           <option key={opt} value={opt}>
@@ -664,6 +688,15 @@ function InquiryDrawerInner({
                         aria-hidden="true"
                       />
                     </div>
+                    {errors.celebrationType ? (
+                      <p
+                        id="inquiry-celebration-err"
+                        role="alert"
+                        className="mt-1 text-sm font-medium text-status-dark"
+                      >
+                        {errors.celebrationType}
+                      </p>
+                    ) : null}
                   </div>
 
                   <div>
@@ -678,6 +711,7 @@ function InquiryDrawerInner({
                       name="preferredDate"
                       type="date"
                       required
+                      disabled={isSubmitting}
                       min={todayISO}
                       value={values.preferredDate}
                       onChange={(e) =>
@@ -690,7 +724,9 @@ function InquiryDrawerInner({
                           ? "inquiry-date-err"
                           : "inquiry-date-hint"
                       }
-                      className="focus-dark mt-1.5 block min-h-12 w-full min-w-0 border border-white/18 bg-[#201418] px-3 py-2.5 text-base text-ivory tabular-nums [color-scheme:dark] focus:border-interactive-dark-ink"
+                      className={`focus-dark mt-1.5 block min-h-12 w-full min-w-0 border bg-[#201418] px-3 py-2.5 text-base text-ivory tabular-nums [color-scheme:dark] transition-colors focus:border-interactive-dark-ink disabled:cursor-not-allowed disabled:opacity-55 ${
+                        errors.preferredDate ? "border-status-dark" : "border-white/18 hover:border-white/35"
+                      }`}
                     />
                     {errors.preferredDate ? (
                       <p
@@ -720,11 +756,15 @@ function InquiryDrawerInner({
                     <select
                       id="inquiry-floorOption"
                       name="floorOption"
+                      disabled={isSubmitting}
                       value={values.floorOption}
                       onChange={(e) =>
                         handleFieldChange("floorOption", e.target.value)
                       }
-                      className="focus-dark mt-1.5 block min-h-12 w-full cursor-pointer appearance-none border border-white/18 bg-[#201418] py-2.5 pr-9 pl-3.5 text-base text-ivory focus:border-interactive-dark-ink"
+                      aria-invalid={Boolean(errors.floorOption)}
+                      className={`focus-dark mt-1.5 block min-h-12 w-full cursor-pointer appearance-none border bg-[#201418] py-2.5 pr-9 pl-3.5 text-base text-ivory transition-colors focus:border-interactive-dark-ink disabled:cursor-not-allowed disabled:opacity-55 ${
+                        errors.floorOption ? "border-status-dark" : "border-white/18 hover:border-white/35"
+                      }`}
                     >
                       {FLOOR_OPTIONS.map((opt) => (
                         <option key={opt} value={opt}>
@@ -758,13 +798,16 @@ function InquiryDrawerInner({
                     name="notes"
                     rows={3}
                     maxLength={400}
+                    disabled={isSubmitting}
                     placeholder="Expected guest count (up to 500), catering setup, or preferred tour time (10 AM to 8 PM)..."
                     value={values.notes}
                     onChange={(e) => handleFieldChange("notes", e.target.value)}
                     onBlur={() => handleFieldBlur("notes")}
                     aria-invalid={Boolean(errors.notes)}
                     aria-describedby={errors.notes ? "inquiry-notes-err" : undefined}
-                    className="focus-dark mt-1.5 block w-full border border-white/18 bg-[#201418] px-3.5 py-2.5 text-base text-ivory placeholder:text-stone/60 focus:border-interactive-dark-ink"
+                    className={`focus-dark mt-1.5 block w-full border bg-[#201418] px-3.5 py-2.5 text-base text-ivory placeholder:text-stone/60 transition-colors focus:border-interactive-dark-ink disabled:cursor-not-allowed disabled:opacity-55 ${
+                      errors.notes ? "border-status-dark" : "border-white/18 hover:border-white/35"
+                    }`}
                   />
                   {errors.notes ? (
                     <p
@@ -782,7 +825,8 @@ function InquiryDrawerInner({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="focus-dark btn-square min-h-12 w-full cursor-pointer px-6 py-3 text-base disabled:cursor-not-allowed disabled:opacity-60"
+                  aria-busy={isSubmitting}
+                  className="focus-dark btn-square min-h-12 w-full cursor-pointer px-6 py-3 text-base"
                 >
                   {isSubmitting ? "Sending inquiry..." : "Request a quote"}
                 </button>
@@ -790,7 +834,7 @@ function InquiryDrawerInner({
                   <span>Rates shared via WhatsApp or direct call:</span>
                   <a
                     href={VENUE_INFO.contact.primaryPhoneHref}
-                    className="focus-dark inline-flex items-center gap-1 font-semibold text-interactive-dark-ink tabular-nums hover:underline"
+                    className="focus-dark inline-flex items-center gap-1 font-semibold text-interactive-dark-ink tabular-nums hover:underline active:opacity-80"
                   >
                     <Phone className="h-3.5 w-3.5 shrink-0" weight="bold" aria-hidden="true" />
                     <span>{VENUE_INFO.contact.primaryPhoneDisplay}</span>

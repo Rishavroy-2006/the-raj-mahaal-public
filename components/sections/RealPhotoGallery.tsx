@@ -119,7 +119,11 @@ function GalleryCard({
           : `View ${photo.title} in fullscreen`
       }
       style={{ aspectRatio: `${photo.width} / ${photo.height}` }}
-      className="focus-dark group relative block w-full cursor-pointer overflow-hidden rounded-xl border border-white/12 bg-espresso text-left transition-colors duration-300 hover:border-interactive-dark-ink/75"
+      className={`focus-dark group relative block w-full cursor-pointer overflow-hidden rounded-xl border bg-espresso text-left transition-[border-color,transform] duration-200 active:scale-[0.985] ${
+        effectiveStatus === "error"
+          ? "border-status-dark/50 hover:border-status-dark"
+          : "border-white/12 hover:border-interactive-dark-ink/75"
+      }`}
     >
       {hasSrc && effectiveStatus !== "error" ? (
         <Image
@@ -423,11 +427,6 @@ export function RealPhotoGallery() {
             <h2 className="font-display text-balance text-3xl font-medium tracking-tight text-white sm:text-4xl">
               Venue gallery
             </h2>
-            <p className="mt-2 text-sm text-stone">
-              {activeCategory === "Best captures"
-                ? "Curated arrival-to-celebration sequence — scroll inside the frame or pick a space to see every capture."
-                : `${visibleCount} photographs in ${activeCategory}. Click any frame to inspect in full detail.`}
-            </p>
           </div>
 
           <div
@@ -448,7 +447,7 @@ export function RealPhotoGallery() {
                     setLightboxIndex(null);
                     trackVenueEvent("gallery_filter_change", { category });
                   }}
-                  className={`focus-dark inline-flex min-h-10 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-medium transition-colors duration-200 ${
+                  className={`focus-dark inline-flex min-h-10 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-medium transition-[color,background-color,border-color,transform] duration-150 active:scale-[0.97] ${
                     pressed
                       ? "bg-interactive text-obsidian shadow-sm"
                       : "border border-white/15 bg-espresso text-ivory hover:border-interactive-dark-ink/60 hover:text-interactive-dark-ink lg:border-transparent lg:bg-transparent"
@@ -466,7 +465,7 @@ export function RealPhotoGallery() {
             ref={scrollFrameRef}
             tabIndex={0}
             aria-label={`${activeCategory} venue photographs`}
-            className="focus-dark h-[520px] overflow-y-auto overflow-x-hidden pr-1 sm:h-[590px] lg:h-[650px] [scrollbar-color:rgba(212,175,55,0.45)_rgba(255,255,255,0.06)] [scrollbar-width:thin]"
+            className="focus-dark h-[520px] overflow-y-auto overflow-x-hidden p-1 sm:h-[590px] lg:h-[650px] [scrollbar-color:rgba(212,175,55,0.45)_rgba(255,255,255,0.06)] [scrollbar-width:thin]"
           >
             {visiblePhotos.length === 0 ? (
               <div
@@ -582,7 +581,7 @@ export function RealPhotoGallery() {
                   type="button"
                   onClick={closeLightbox}
                   aria-label="Close photograph viewer"
-                  className="focus-dark inline-flex h-11 w-11 cursor-pointer items-center justify-center border border-white/25 bg-[#0a0a0a] text-interactive-dark-ink transition-colors hover:border-interactive-dark-ink hover:bg-espresso"
+                  className="focus-dark inline-flex h-11 w-11 cursor-pointer items-center justify-center border border-white/25 bg-[#0a0a0a] text-interactive-dark-ink transition-[color,background-color,border-color,transform] duration-150 hover:border-interactive-dark-ink hover:bg-espresso active:scale-95"
                 >
                   <X className="h-5 w-5" weight="bold" aria-hidden="true" />
                 </button>
@@ -657,7 +656,7 @@ export function RealPhotoGallery() {
                     type="button"
                     onClick={() => stepPhoto(-1)}
                     aria-label="Previous photograph"
-                    className="focus-dark inline-flex min-h-11 cursor-pointer items-center gap-2 border border-white/25 bg-[#0a0a0a] px-4 py-2 text-sm font-semibold text-interactive-dark-ink transition-colors hover:border-interactive-dark-ink hover:bg-espresso"
+                    className="focus-dark inline-flex min-h-11 cursor-pointer items-center gap-2 border border-white/25 bg-[#0a0a0a] px-4 py-2 text-sm font-semibold text-interactive-dark-ink transition-[color,background-color,border-color,transform] duration-150 hover:border-interactive-dark-ink hover:bg-espresso active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-45"
                   >
                     <ArrowLeft
                       className="h-4 w-4"
@@ -670,7 +669,7 @@ export function RealPhotoGallery() {
                     type="button"
                     onClick={() => stepPhoto(1)}
                     aria-label="Next photograph"
-                    className="focus-dark inline-flex min-h-11 cursor-pointer items-center gap-2 border border-white/25 bg-[#0a0a0a] px-4 py-2 text-sm font-semibold text-interactive-dark-ink transition-colors hover:border-interactive-dark-ink hover:bg-espresso"
+                    className="focus-dark inline-flex min-h-11 cursor-pointer items-center gap-2 border border-white/25 bg-[#0a0a0a] px-4 py-2 text-sm font-semibold text-interactive-dark-ink transition-[color,background-color,border-color,transform] duration-150 hover:border-interactive-dark-ink hover:bg-espresso active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-45"
                   >
                     <span>Next</span>
                     <ArrowRight

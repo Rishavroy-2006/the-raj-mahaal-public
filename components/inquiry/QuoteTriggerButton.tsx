@@ -15,6 +15,7 @@ export function QuoteTriggerButton({
   floorOption,
   source,
   children,
+  className = "",
   onClick,
   ...props
 }: QuoteTriggerButtonProps) {
@@ -24,6 +25,7 @@ export function QuoteTriggerButton({
     <button
       type="button"
       {...props}
+      className={`disabled:cursor-not-allowed disabled:opacity-55 ${className}`}
       onClick={(e) => {
         onClick?.(e);
         openDrawer({

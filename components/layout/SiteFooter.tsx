@@ -22,7 +22,7 @@ export function SiteFooter() {
           <div className="space-y-3">
             <a
               href="#top"
-              className="focus-dark inline-flex items-center gap-3 transition-opacity hover:opacity-90"
+              className="focus-dark inline-flex items-center gap-3 transition-opacity hover:opacity-90 active:opacity-75"
             >
               <Image
                 src="/brand/logo-crest.png"
@@ -51,7 +51,7 @@ export function SiteFooter() {
               <a
                 key={link.href}
                 href={link.href}
-                className="focus-dark inline-flex min-h-11 items-center px-1.5 text-interactive-dark-ink transition-colors hover:text-ivory"
+                className="focus-dark inline-flex min-h-11 items-center px-1.5 text-interactive-dark-ink transition-colors hover:text-ivory active:opacity-80"
               >
                 {link.label}
               </a>

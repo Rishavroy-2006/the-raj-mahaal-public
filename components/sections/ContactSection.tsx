@@ -74,10 +74,10 @@ const kickerLabelClass =
   "text-xs font-bold tracking-[0.14em] text-[#5c484c] uppercase transition-colors group-focus-within:text-[#1a1214]";
 
 const underlineFieldBaseClass =
-  "mt-1.5 block min-h-11 w-full rounded-none border-0 border-b-2 bg-transparent px-0 py-2 text-base font-medium text-[#1a1214] placeholder:font-normal placeholder:italic placeholder:text-[#6e5b5f] transition-colors focus:outline-none";
+  "focus-light mt-1.5 block min-h-11 w-full rounded-none border-0 border-b-2 bg-transparent px-0 py-2 text-base font-medium text-[#1a1214] placeholder:font-normal placeholder:italic placeholder:text-[#6e5b5f] transition-colors disabled:cursor-not-allowed disabled:opacity-55";
 
 const socialCircleClass =
-  "focus-dark inline-flex h-10 w-10 items-center justify-center rounded-full border border-interactive/45 bg-[#160e10] text-interactive-dark-ink transition-colors hover:border-interactive-dark-ink hover:bg-interactive/15";
+  "focus-dark inline-flex h-10 w-10 items-center justify-center rounded-full border border-interactive/45 bg-[#160e10] text-interactive-dark-ink transition-[color,background-color,border-color,transform] duration-150 hover:border-interactive-dark-ink hover:bg-interactive/15 active:scale-95";
 
 export function ContactSection() {
   const [values, setValues] = useState<InquiryFormValues>(INITIAL_VALUES);
@@ -91,6 +91,7 @@ export function ContactSection() {
   const [fallbackMessage, setFallbackMessage] = useState<string | null>(null);
   const [honeypot, setHoneypot] = useState("");
   const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState<string | null>(null);
 
   const errorSummaryRef = useRef<HTMLDivElement | null>(null);
   const todayISO = useMemo(() => getTodayLocalISO(), []);
@@ -170,12 +171,14 @@ export function ContactSection() {
 
   const handleCopySummary = async () => {
     if (!submittedMessage) return;
+    setCopyError(null);
     try {
       await navigator.clipboard.writeText(submittedMessage);
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {
       setCopied(false);
+      setCopyError("Copy failed. Please copy details manually or send on WhatsApp.");
     }
   };
 
@@ -240,7 +243,7 @@ export function ContactSection() {
                         source: "contact-section",
                         number: VENUE_INFO.contact.primaryPhoneDisplay,
                       }}
-                      className="focus-dark inline-flex min-h-11 items-center transition-colors hover:text-ivory"
+                      className="focus-dark inline-flex min-h-11 items-center transition-colors hover:text-ivory active:opacity-80"
                     >
                       {primaryLocalPhone}
                     </TrackedLink>
@@ -254,7 +257,7 @@ export function ContactSection() {
                         source: "contact-section-secondary",
                         number: VENUE_INFO.contact.secondaryPhoneDisplay,
                       }}
-                      className="focus-dark inline-flex min-h-11 items-center transition-colors hover:text-ivory"
+                      className="focus-dark inline-flex min-h-11 items-center transition-colors hover:text-ivory active:opacity-80"
                     >
                       {secondaryLocalPhone}
                     </TrackedLink>
@@ -298,7 +301,7 @@ export function ContactSection() {
                     rel="noopener noreferrer"
                     eventName="maps_click"
                     eventMeta={{ source: "contact-section" }}
-                    className="focus-dark inline-flex min-h-11 items-center text-base font-medium text-interactive-dark-ink transition-colors hover:text-ivory"
+                    className="focus-dark inline-flex min-h-11 items-center text-base font-medium text-interactive-dark-ink transition-colors hover:text-ivory active:opacity-80"
                   >
                     Sulekhar More, Natagarh, Sodepur
                   </TrackedLink>
@@ -449,7 +452,7 @@ export function ContactSection() {
                           source: "contact_form_confirm",
                           celebration: values.celebrationType,
                         }}
-                        className="focus-light inline-flex min-h-12 items-center justify-center gap-2.5 bg-interactive px-7 py-3 text-base font-semibold text-obsidian transition-colors hover:bg-interactive-hover"
+                        className="focus-light inline-flex min-h-12 items-center justify-center gap-2.5 bg-interactive px-7 py-3 text-base font-semibold text-obsidian transition-[background-color,transform] duration-150 hover:bg-interactive-hover active:scale-[0.985] active:bg-[#c8962c]"
                       >
                         <WhatsappLogo className="h-5 w-5" weight="bold" aria-hidden="true" />
                         <span>Send on WhatsApp</span>
@@ -458,7 +461,7 @@ export function ContactSection() {
                       <button
                         type="button"
                         onClick={handleCopySummary}
-                        className="focus-light inline-flex min-h-12 cursor-pointer items-center gap-2 border border-[#1a1214]/25 bg-transparent px-5 py-2.5 text-sm font-semibold text-[#1a1214] transition-colors hover:border-interactive-light-ink hover:text-interactive-light-ink"
+                        className="focus-light inline-flex min-h-12 cursor-pointer items-center gap-2 border border-[#1a1214]/25 bg-transparent px-5 py-2.5 text-sm font-semibold text-[#1a1214] transition-[color,border-color,transform] duration-150 hover:border-interactive-light-ink hover:text-interactive-light-ink active:scale-[0.985]"
                       >
                         {copied ? (
                           <>
@@ -475,13 +478,22 @@ export function ContactSection() {
 
                       <button
                         type="button"
-                        onClick={() => setSubmittedMessage(null)}
-                        className="focus-light inline-flex min-h-11 cursor-pointer items-center gap-1.5 px-2 text-sm font-semibold text-interactive-light-ink transition-colors hover:text-[#1a1214]"
+                        onClick={() => {
+                          setCopyError(null);
+                          setSubmittedMessage(null);
+                        }}
+                        className="focus-light inline-flex min-h-11 cursor-pointer items-center gap-1.5 px-2 text-sm font-semibold text-interactive-light-ink transition-colors hover:text-[#1a1214] active:opacity-75"
                       >
                         <ArrowLeft className="h-4 w-4" weight="bold" aria-hidden="true" />
                         <span>Edit</span>
                       </button>
                     </div>
+
+                    {copyError ? (
+                      <p role="alert" className="text-xs font-semibold text-status-light">
+                        {copyError}
+                      </p>
+                    ) : null}
                   </div>
                 ) : (
                   <form
@@ -526,7 +538,7 @@ export function ContactSection() {
                                 source: "contact_form_fallback",
                                 celebration: values.celebrationType,
                               }}
-                              className="focus-light inline-flex min-h-10 items-center gap-2 bg-interactive px-4 py-2 text-xs font-semibold text-obsidian transition-colors hover:bg-interactive-hover"
+                              className="focus-light inline-flex min-h-10 items-center gap-2 bg-interactive px-4 py-2 text-xs font-semibold text-obsidian transition-[background-color,transform] duration-150 hover:bg-interactive-hover active:scale-[0.985] active:bg-[#c8962c]"
                             >
                               <WhatsappLogo className="h-4 w-4" weight="bold" aria-hidden="true" />
                               <span>Send on WhatsApp instead</span>
@@ -541,7 +553,7 @@ export function ContactSection() {
                         ref={errorSummaryRef}
                         tabIndex={-1}
                         role="alert"
-                        className="border border-status-light/35 bg-status-light/10 px-4 py-3 text-sm text-[#1a1214] focus:outline-none"
+                        className="focus-light border border-status-light/35 bg-status-light/10 px-4 py-3 text-sm text-[#1a1214] focus:ring-2 focus:ring-interactive-light-ink"
                       >
                         <p className="font-semibold text-status-light">
                           Please check the highlighted fields:
@@ -572,11 +584,12 @@ export function ContactSection() {
                           value={values.name}
                           onChange={(e) => handleFieldChange("name", e.target.value)}
                           onBlur={() => handleFieldBlur("name")}
+                          disabled={isSubmitting}
                           aria-invalid={Boolean(errors.name)}
                           aria-describedby={errors.name ? "contact-name-err" : undefined}
                           className={`${underlineFieldBaseClass} ${errors.name
-                            ? "border-status-light"
-                            : "border-[#1a1214]/25 focus:border-interactive-light-ink"
+                            ? "border-status-light focus:border-interactive-light-ink"
+                            : "border-[#1a1214]/25 hover:border-[#1a1214]/55 focus:border-interactive-light-ink"
                             }`}
                         />
                         {errors.name ? (
@@ -606,11 +619,12 @@ export function ContactSection() {
                           value={values.phone}
                           onChange={(e) => handleFieldChange("phone", e.target.value)}
                           onBlur={() => handleFieldBlur("phone")}
+                          disabled={isSubmitting}
                           aria-invalid={Boolean(errors.phone)}
                           aria-describedby={errors.phone ? "contact-phone-err" : undefined}
                           className={`${underlineFieldBaseClass} tabular-nums ${errors.phone
-                            ? "border-status-light"
-                            : "border-[#1a1214]/25 focus:border-interactive-light-ink"
+                            ? "border-status-light focus:border-interactive-light-ink"
+                            : "border-[#1a1214]/25 hover:border-[#1a1214]/55 focus:border-interactive-light-ink"
                             }`}
                         />
                         {errors.phone ? (
@@ -642,11 +656,12 @@ export function ContactSection() {
                           value={values.email ?? ""}
                           onChange={(e) => handleFieldChange("email", e.target.value)}
                           onBlur={() => handleFieldBlur("email")}
+                          disabled={isSubmitting}
                           aria-invalid={Boolean(errors.email)}
                           aria-describedby={errors.email ? "contact-email-err" : undefined}
                           className={`${underlineFieldBaseClass} ${errors.email
-                            ? "border-status-light"
-                            : "border-[#1a1214]/25 focus:border-interactive-light-ink"
+                            ? "border-status-light focus:border-interactive-light-ink"
+                            : "border-[#1a1214]/25 hover:border-[#1a1214]/55 focus:border-interactive-light-ink"
                             }`}
                         />
                         {errors.email ? (
@@ -676,13 +691,14 @@ export function ContactSection() {
                             handleFieldChange("preferredDate", e.target.value)
                           }
                           onBlur={() => handleFieldBlur("preferredDate")}
+                          disabled={isSubmitting}
                           aria-invalid={Boolean(errors.preferredDate)}
                           aria-describedby={
                             errors.preferredDate ? "contact-date-err" : undefined
                           }
                           className={`${underlineFieldBaseClass} tabular-nums [color-scheme:light] ${errors.preferredDate
-                            ? "border-status-light"
-                            : "border-[#1a1214]/25 focus:border-interactive-light-ink"
+                            ? "border-status-light focus:border-interactive-light-ink"
+                            : "border-[#1a1214]/25 hover:border-[#1a1214]/55 focus:border-interactive-light-ink"
                             }`}
                         />
                         {errors.preferredDate ? (
@@ -714,7 +730,17 @@ export function ContactSection() {
                               handleFieldChange("celebrationType", e.target.value)
                             }
                             onBlur={() => handleFieldBlur("celebrationType")}
-                            className={`${underlineFieldBaseClass} !mt-0 cursor-pointer appearance-none border-[#1a1214]/25 pr-8 focus:border-interactive-light-ink`}
+                            disabled={isSubmitting}
+                            aria-invalid={Boolean(errors.celebrationType)}
+                            aria-describedby={
+                              errors.celebrationType
+                                ? "contact-celebrationType-err"
+                                : undefined
+                            }
+                            className={`${underlineFieldBaseClass} !mt-0 cursor-pointer appearance-none pr-8 ${errors.celebrationType
+                              ? "border-status-light focus:border-interactive-light-ink"
+                              : "border-[#1a1214]/25 hover:border-[#1a1214]/55 focus:border-interactive-light-ink"
+                              }`}
                           >
                             {CELEBRATION_OPTIONS.map((opt) => (
                               <option
@@ -732,6 +758,14 @@ export function ContactSection() {
                             aria-hidden="true"
                           />
                         </div>
+                        {errors.celebrationType ? (
+                          <p
+                            id="contact-celebrationType-err"
+                            className="mt-1.5 text-xs font-semibold text-status-light"
+                          >
+                            {errors.celebrationType}
+                          </p>
+                        ) : null}
                       </div>
 
                       <div className="group flex flex-col">
@@ -749,7 +783,8 @@ export function ContactSection() {
                             onChange={(e) =>
                               handleFieldChange("floorOption", e.target.value)
                             }
-                            className={`${underlineFieldBaseClass} !mt-0 cursor-pointer appearance-none border-[#1a1214]/25 pr-8 focus:border-interactive-light-ink`}
+                            disabled={isSubmitting}
+                            className={`${underlineFieldBaseClass} !mt-0 cursor-pointer appearance-none border-[#1a1214]/25 pr-8 hover:border-[#1a1214]/55 focus:border-interactive-light-ink`}
                           >
                             {FLOOR_OPTIONS.map((opt) => (
                               <option
@@ -792,11 +827,12 @@ export function ContactSection() {
                         value={values.notes}
                         onChange={(e) => handleFieldChange("notes", e.target.value)}
                         onBlur={() => handleFieldBlur("notes")}
+                        disabled={isSubmitting}
                         aria-invalid={Boolean(errors.notes)}
                         aria-describedby={errors.notes ? "contact-notes-err" : undefined}
                         className={`${underlineFieldBaseClass} ${errors.notes
-                          ? "border-status-light"
-                          : "border-[#1a1214]/25 focus:border-interactive-light-ink"
+                          ? "border-status-light focus:border-interactive-light-ink"
+                          : "border-[#1a1214]/25 hover:border-[#1a1214]/55 focus:border-interactive-light-ink"
                           }`}
                       />
                       {errors.notes ? (
@@ -811,14 +847,15 @@ export function ContactSection() {
 
                     {/* Bold Action Footer */}
                     <div className="flex flex-col justify-between gap-4 border-t border-[#1a1214]/15 pt-5 sm:flex-row sm:items-center">
-                      <label className="inline-flex min-h-11 cursor-pointer items-center gap-3 py-1 text-sm font-medium text-[#3b2d30]">
+                      <label className="inline-flex min-h-11 cursor-pointer items-center gap-3 py-1 text-sm font-medium text-[#3b2d30] has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-55">
                         <input
                           type="checkbox"
                           checked={requestWalkthrough}
+                          disabled={isSubmitting}
                           onChange={(e) =>
                             setRequestWalkthrough(e.target.checked)
                           }
-                          className="focus-light h-5 w-5 shrink-0 cursor-pointer accent-interactive"
+                          className="focus-light h-5 w-5 shrink-0 cursor-pointer accent-interactive hover:accent-interactive-hover disabled:cursor-not-allowed"
                         />
                         <span>Include venue tour</span>
                       </label>
@@ -826,7 +863,8 @@ export function ContactSection() {
                       <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="focus-light inline-flex min-h-12 w-full shrink-0 cursor-pointer items-center justify-center gap-2.5 bg-interactive px-8 py-3.5 text-base font-semibold tracking-[0.01em] text-obsidian transition-colors hover:bg-interactive-hover disabled:opacity-60 sm:w-auto"
+                        aria-busy={isSubmitting}
+                        className="focus-light inline-flex min-h-12 w-full shrink-0 cursor-pointer items-center justify-center gap-2.5 bg-interactive px-8 py-3.5 text-base font-semibold tracking-[0.01em] text-obsidian transition-[background-color,transform,opacity] duration-150 hover:bg-interactive-hover active:scale-[0.985] active:bg-[#c8962c] disabled:cursor-not-allowed disabled:opacity-55 sm:w-auto"
                       >
                         <span>{isSubmitting ? "Sending inquiry..." : "Send inquiry"}</span>
                         <ArrowUpRight

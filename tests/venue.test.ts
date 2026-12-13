@@ -322,3 +322,23 @@ test("Web3Forms payload sanitizes inputs, blocks honeypot bots, and handles deli
   assert.match(failed.error ?? "", /Rate limit/);
   assert.match(failed.message, /Ananya Chatterjee/);
 });
+
+test("Interactive UI enforces visible focus rings and never strips focus outlines", () => {
+  const root = process.cwd();
+  const walk = (dir: string): string[] =>
+    fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+      const fullPath = path.join(dir, entry.name);
+      if (entry.isDirectory()) return walk(fullPath);
+      return /\.(ts|tsx|css)$/.test(entry.name) ? [fullPath] : [];
+    });
+
+  const sourceFiles = [...walk(path.join(root, "app")), ...walk(path.join(root, "components"))];
+  for (const file of sourceFiles) {
+    const src = fs.readFileSync(file, "utf8");
+    assert.doesNotMatch(
+      src,
+      /\boutline-none\b|outline:\s*none\b/i,
+      `Focus outline must never be stripped in ${path.relative(root, file)}`
+    );
+  }
+});
