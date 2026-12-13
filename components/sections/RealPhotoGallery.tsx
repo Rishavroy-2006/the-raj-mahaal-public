@@ -74,7 +74,6 @@ interface GalleryCardProps {
   photo: GalleryPhoto;
   index: number;
   sizes: string;
-  priority: boolean;
   onOpen: (index: number, trigger: HTMLElement) => void;
 }
 
@@ -82,7 +81,6 @@ function GalleryCard({
   photo,
   index,
   sizes,
-  priority,
   onOpen,
 }: GalleryCardProps) {
   const hasSrc = Boolean(photo.src && photo.src.trim().length > 0);
@@ -130,7 +128,8 @@ function GalleryCard({
           alt={photo.alt}
           fill
           sizes={sizes}
-          priority={priority}
+          quality={75}
+          loading="lazy"
           onLoad={() => setStatus("loaded")}
           onError={() => setStatus("error")}
           className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
@@ -347,12 +346,12 @@ export function RealPhotoGallery() {
 
   const tileSizes =
     columnCount === 1
-      ? "95vw"
+      ? "(max-width: 640px) 94vw, 600px"
       : columnCount === 2
-        ? "(max-width: 768px) 48vw, 48vw"
+        ? "(max-width: 640px) 46vw, 660px"
         : columnCount === 3
-          ? "(max-width: 768px) 48vw, 32vw"
-          : "(max-width: 768px) 48vw, 24vw";
+          ? "(max-width: 1024px) 31vw, 440px"
+          : "(max-width: 1024px) 31vw, 330px";
 
   return (
     <section
@@ -433,31 +432,27 @@ export function RealPhotoGallery() {
                 <GalleryCard
                   photo={visiblePhotos[0]}
                   index={0}
-                  sizes="34vw"
-                  priority
+                  sizes="(max-width: 1024px) 34vw, 460px"
                   onOpen={openLightbox}
                 />
                 <div className="flex flex-col gap-2 sm:gap-2.5">
                   <GalleryCard
                     photo={visiblePhotos[2]}
                     index={2}
-                    sizes="62vw"
-                    priority
+                    sizes="(max-width: 1024px) 62vw, 860px"
                     onOpen={openLightbox}
                   />
                   <div className="grid grid-cols-2 gap-2 sm:gap-2.5">
                     <GalleryCard
                       photo={visiblePhotos[1]}
                       index={1}
-                      sizes="31vw"
-                      priority
+                      sizes="(max-width: 1024px) 31vw, 425px"
                       onOpen={openLightbox}
                     />
                     <GalleryCard
                       photo={visiblePhotos[3]}
                       index={3}
-                      sizes="31vw"
-                      priority
+                      sizes="(max-width: 1024px) 31vw, 425px"
                       onOpen={openLightbox}
                     />
                   </div>
@@ -476,9 +471,6 @@ export function RealPhotoGallery() {
                         photo={photo}
                         index={index}
                         sizes={tileSizes}
-                        priority={
-                          activeCategory === "Best captures" && index < 4
-                        }
                         onOpen={openLightbox}
                       />
                     ))}
@@ -589,7 +581,8 @@ export function RealPhotoGallery() {
                       setImgLoading(false);
                       setImgError(true);
                     }}
-                    sizes="95vw"
+                    quality={90}
+                    sizes="(max-width: 1024px) 95vw, 1024px"
                     className={`max-h-[70dvh] w-auto max-w-full object-contain transition-opacity duration-200 ${
                       imgLoading ? "opacity-0" : "opacity-100"
                     }`}

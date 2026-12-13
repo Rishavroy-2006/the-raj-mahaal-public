@@ -1,3 +1,61 @@
+export function getSiteUrl(): string {
+  const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (explicit) return explicit.replace(/\/+$/, "");
+
+  const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (vercelProd) {
+    return `https://${vercelProd.replace(/^https?:\/\//, "").replace(/\/+$/, "")}`;
+  }
+
+  return "https://therajmahaal.vercel.app";
+}
+
+export const SEO_IMAGE_PATHS = [
+  "/images/og-cover.webp",
+  "/images/exterior/hero-facade-illuminated.webp",
+  "/images/exterior/floral-entrance-facade.webp",
+  "/images/first-floor/floral-stage-sofa.webp",
+  "/images/first-floor/mandap-hall-wide.webp",
+  "/images/ground-floor/buffet-counters.webp",
+] as const;
+
+export const FAQ_SCHEMA_ITEMS = [
+  {
+    question: "How do the two air-conditioned floors work during a celebration?",
+    answer:
+      "The First Floor serves as the Ceremony Hall with an illuminated fixed stage, mirrored four-pillar mandap, cream leather VIP lounge, gold mosaic mocktail bar, snacks counter, and an attached AC family prep suite. The Ground Floor serves as the Dining Hall with built-in marble buffet counters, dressed banquet roundtables and chairs, full central air conditioning, and a rear kitchen with direct side catering access.",
+  },
+  {
+    question:
+      "Can we reserve just one floor, or do we need to book the whole palace?",
+    answer:
+      "Families can reserve the Ground Floor, the First Floor, or both floors together depending on the date and expected gathering size. During peak wedding seasons, reserving both floors may be required.",
+  },
+  {
+    question: "What guest capacity and full-day booking hours are included?",
+    answer:
+      "The Raj Mahaal comfortably accommodates 400 to 450 guests and expands up to roughly 500 guests across both floors. Full-day bookings run continuously for 19 hours from 7:00 AM to 2:00 AM, with dressed dining roundtables, covered chairs, crystal chandeliers, and stage backlighting included.",
+  },
+  {
+    question:
+      "May families bring external caterers or custom floral decorators?",
+    answer:
+      "Yes. External caterers are welcome and operate from the rear kitchen with a dedicated service entrance, gas ovens, and live clay tandoor facilities. Families may choose optional in-house floral styling or bring their own decorator.",
+  },
+  {
+    question:
+      "What backup power, sound, and guest parking arrangements exist?",
+    answer:
+      "The venue offers 100% central air conditioning backed by a silent on-site generator, security-assisted arranged parking at Sulekhar More (~5 minutes from Sodepur Railway Station), and a built-in venue music system.",
+  },
+  {
+    question:
+      "How is venue pricing quoted, and when can we tour both floors?",
+    answer:
+      "Rental rates are custom-quoted at our booking desk based on season, event date, and floor selection. Families are welcome to tour both floors daily from 10:00 AM to 8:00 PM.",
+  },
+] as const;
+
 export const VENUE_INFO = {
   officialName: "THE RAJ MAHAAL",
   exteriorSignageName: "The Rajmahaal Banquet",

@@ -131,6 +131,7 @@ export function AboutSection() {
                 alt="Bengali wedding rituals performed inside the red floral mandap canopy at The Raj Mahaal Banquet"
                 fill
                 loading="lazy"
+                quality={85}
                 sizes="(max-width: 1024px) 92vw, 440px"
                 data-about-color-photo
                 style={{

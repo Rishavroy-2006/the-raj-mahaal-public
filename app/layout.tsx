@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Bodoni_Moda, Figtree, Tiro_Bangla } from "next/font/google";
+import { getSiteUrl } from "@/lib/venue-data";
 import "./globals.css";
 
 const bodoniModa = Bodoni_Moda({
@@ -24,8 +25,7 @@ const tiroBangla = Tiro_Bangla({
   display: "swap",
 });
 
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://therajmahaal.com";
+const SITE_URL = getSiteUrl();
 
 export const viewport: Viewport = {
   width: undefined,
@@ -35,19 +35,35 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "THE RAJ MAHAAL | Dual-Floor AC Banquet Palace in Sodepur, Kolkata",
+  title:
+    "THE RAJ MAHAAL | Dual-Floor AC Banquet Hall in Sodepur, Kolkata",
   description:
-    "Two fully air-conditioned celebration floors at Sulekhar More, Natagarh, Sodepur. Comfortable for 400–450 guests (up to ~500 across both floors) with 7:00 AM – 2:00 AM full-day booking access.",
+    "Luxury dual-floor fully air-conditioned banquet palace at Sulekhar More, Natagarh, Sodepur (~5 mins from Sodepur Station & BT Road). Comfortable for 400–450 guests (up to ~500 max) with 7:00 AM – 2:00 AM full-day booking access.",
   keywords: [
     "The Raj Mahaal",
     "The Rajmahaal Banquet",
     "Banquet Hall in Sodepur",
-    "AC Marriage Hall Sodepur Kolkata",
+    "AC Banquet Hall Sodepur Kolkata",
+    "Marriage Hall in Sodepur",
     "Natagarh Banquet Hall",
-    "Wedding Venue Sodepur",
+    "Wedding Venue Sodepur BT Road",
+    "Reception Hall Sodepur",
+    "Annaprasan Hall Sodepur",
   ],
+  category: "Wedding & Event Venue",
   alternates: {
     canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
   icons: {
     icon: [

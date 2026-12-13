@@ -51,12 +51,11 @@ export function HeroSection() {
         if (revealItems.length > 0) {
           gsap.fromTo(
             revealItems,
-            { y: 26, opacity: 0.28 },
+            { y: 16 },
             {
               y: 0,
-              opacity: 1,
-              duration: 0.85,
-              stagger: 0.14,
+              duration: 0.7,
+              stagger: 0.1,
               ease: "power3.out",
               clearProps: "transform",
             }
@@ -66,12 +65,11 @@ export function HeroSection() {
         if (socialDock) {
           gsap.fromTo(
             socialDock,
-            { y: 18, opacity: 0.3 },
+            { y: 12 },
             {
               y: 0,
-              opacity: 1,
-              duration: 0.8,
-              delay: 0.32,
+              duration: 0.65,
+              delay: 0.2,
               ease: "power3.out",
               clearProps: "transform",
             }
@@ -119,8 +117,8 @@ export function HeroSection() {
           src="/images/exterior/hero-facade-illuminated.webp"
           alt="Illuminated evening facade of The Rajmahaal Banquet dressed with red-and-gold entrance arches, floral garlands, and warm glass upper level"
           fill
-          priority
-          unoptimized
+          preload
+          quality={85}
           fetchPriority="high"
           sizes="100vw"
           className="object-cover object-[52%_38%] sm:object-center [animation:kenBurns_20s_ease-in-out_infinite_alternate] motion-reduce:animate-none"

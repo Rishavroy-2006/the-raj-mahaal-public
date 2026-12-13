@@ -1,15 +1,16 @@
 import type { MetadataRoute } from "next";
+import { getSiteUrl, SEO_IMAGE_PATHS } from "@/lib/venue-data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || "https://therajmahaal.com";
+  const baseUrl = getSiteUrl();
 
   return [
     {
       url: baseUrl,
       lastModified: new Date(),
-      changeFrequency: "monthly",
+      changeFrequency: "weekly",
       priority: 1,
+      images: SEO_IMAGE_PATHS.map((img) => `${baseUrl}${img}`),
     },
   ];
 }

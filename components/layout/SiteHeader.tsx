@@ -62,7 +62,7 @@ export function SiteHeader() {
             width={36}
             height={36}
             className="h-6 w-6 shrink-0 rounded-full object-contain min-[370px]:h-7 min-[370px]:w-7 sm:h-9 sm:w-9"
-            priority
+            loading="eager"
           />
           <span className="font-display whitespace-nowrap text-xs font-medium tracking-tight text-white min-[390px]:text-sm sm:text-xl">
             {VENUE_INFO.officialName}

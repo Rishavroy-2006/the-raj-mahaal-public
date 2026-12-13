@@ -15,10 +15,23 @@ const securityHeaders = [
   },
 ];
 
+const immutableCacheHeaders = [
+  {
+    key: "Cache-Control",
+    value: "public, max-age=31536000, immutable",
+  },
+];
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  compress: true,
   images: {
     formats: ["image/avif", "image/webp"],
+    qualities: [75, 85, 90],
+    minimumCacheTTL: 2678400,
+  },
+  experimental: {
+    optimizePackageImports: ["@phosphor-icons/react"],
   },
   turbopack: {
     root: path.resolve(__dirname),
@@ -28,6 +41,18 @@ const nextConfig: NextConfig = {
       {
         source: "/(.*)",
         headers: securityHeaders,
+      },
+      {
+        source: "/images/:path*",
+        headers: immutableCacheHeaders,
+      },
+      {
+        source: "/brand/:path*",
+        headers: immutableCacheHeaders,
+      },
+      {
+        source: "/favicon/:path*",
+        headers: immutableCacheHeaders,
       },
     ];
   },

@@ -459,8 +459,9 @@ export function EventsShowcaseSection() {
                         src={item.src}
                         alt={item.alt}
                         fill
+                        quality={75}
                         loading="lazy"
-                        sizes="46vw"
+                        sizes="45vw"
                         className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                       />
                       <div
@@ -497,8 +498,9 @@ export function EventsShowcaseSection() {
                         src={item.src}
                         alt={item.alt}
                         fill
+                        quality={75}
                         loading="lazy"
-                        sizes="(max-width: 1024px) 30vw, 260px"
+                        sizes="(max-width: 1024px) 28vw, 240px"
                         className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                       />
                       <div
