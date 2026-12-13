@@ -88,50 +88,47 @@ interface ServedEvent {
 const SERVED_EVENTS: ServedEvent[] = [
   {
     id: "weddings",
-    name: "Royal Weddings",
+    name: "Bengali Biye & Mandap",
     inquiryValue: "Wedding",
-    tag: "Up to 500 guests",
+    tag: "First & Ground Floor",
   },
   {
     id: "receptions",
-    name: "Grand Receptions",
+    name: "Boubhat & Reception",
     inquiryValue: "Reception",
-    tag: "400 to 450 comfortable",
+    tag: "Up to ~500 guests",
   },
   {
     id: "engagements",
-    name: "Engagements & Roka",
+    name: "Engagement & Roka",
     inquiryValue: "Engagement / Roka",
-    tag: "Lounge & Mocktails",
+    tag: "Lounge & Mocktail Bar",
   },
   {
     id: "annaprasan",
-    name: "Rice Ceremonies (Annaprasan)",
+    name: "Annaprasan",
     inquiryValue: "Rice Ceremony (Annaprasan)",
-    tag: "100% Central AC",
+    tag: "Daytime 7 AM entry",
   },
   {
     id: "milestones",
-    name: "Birthdays & Anniversaries",
+    name: "Birthdays & Milestones",
     inquiryValue: "Birthday Celebration",
-    tag: "Flexible layouts",
+    tag: "Stage & Snacks Counter",
   },
   {
     id: "upanayan",
     name: "Upanayan & Sacred Rituals",
     inquiryValue: "Upanayan",
-    tag: "Private kitchen access",
+    tag: "Rear tandoor kitchen",
   },
   {
     id: "corporate",
-    name: "Corporate Gatherings",
+    name: "Conferences & Samelan",
     inquiryValue: "Corporate Event / Seminar",
     tag: "Silent backup power",
   },
 ];
-
-const HEADING_TEXT = "Gatherings we serve, attractions tailored for each";
-const HEADING_WORDS = HEADING_TEXT.split(" ");
 
 export function EventsShowcaseSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -151,8 +148,6 @@ export function EventsShowcaseSection() {
         const root = sectionRef.current;
         if (!root) return;
 
-        const chars = gsap.utils.toArray<HTMLElement>("[data-type-char]", root);
-        const cursor = root.querySelector<HTMLElement>("[data-type-cursor]");
         const intro = root.querySelector<HTMLElement>("[data-events-intro]");
         const rows = gsap.utils.toArray<HTMLElement>("[data-ledger-row]", root);
         const cards = gsap.utils.toArray<HTMLElement>("[data-event-card]", root);
@@ -167,7 +162,7 @@ export function EventsShowcaseSection() {
           "[data-scroll-content]"
         );
 
-        // Deliberate, clearly visible typewriter & staggered ledger sequence
+        // Deliberate, staggered ledger and gallery card sequence
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: root,
@@ -175,51 +170,6 @@ export function EventsShowcaseSection() {
             once: true,
           },
         });
-
-        if (chars.length > 0) {
-          tl.fromTo(
-            chars,
-            { color: "#998d86" },
-            {
-              color: "#f4efe8",
-              duration: 0.025,
-              stagger: 0.022,
-              ease: "none",
-              clearProps: "color",
-              onComplete: () => {
-                if (cursor) {
-                  gsap.to(cursor, {
-                    opacity: 0,
-                    duration: 0.3,
-                    onComplete: () => {
-                      cursor.style.display = "none";
-                    },
-                  });
-                }
-              },
-            },
-            0
-          );
-        }
-
-        if (cursor) {
-          gsap.fromTo(
-            cursor,
-            { opacity: 1 },
-            {
-              opacity: 0.2,
-              duration: 0.28,
-              repeat: 6,
-              yoyo: true,
-              ease: "steps(1)",
-              scrollTrigger: {
-                trigger: root,
-                start: "top 72%",
-                once: true,
-              },
-            }
-          );
-        }
 
         if (intro) {
           tl.fromTo(
@@ -232,7 +182,7 @@ export function EventsShowcaseSection() {
               ease: "power2.out",
               clearProps: "transform",
             },
-            0.35
+            0
           );
         }
 
@@ -248,7 +198,7 @@ export function EventsShowcaseSection() {
               ease: "power2.out",
               clearProps: "transform",
             },
-            0.45
+            0.15
           );
         }
 
@@ -265,7 +215,7 @@ export function EventsShowcaseSection() {
               ease: "power2.out",
               clearProps: "transform",
             },
-            0.2
+            0.1
           );
         }
 
@@ -363,35 +313,13 @@ export function EventsShowcaseSection() {
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
-          {/* Left: Typewriter Occasions Ledger */}
+          {/* Left: Occasions Ledger */}
           <div className="lg:col-span-5">
             <h2
               id="events-heading"
-              aria-label={HEADING_TEXT}
               className="font-display text-3xl leading-[1.02] font-normal tracking-[-0.02em] text-ivory min-[390px]:text-4xl sm:text-6xl"
             >
-              <span aria-hidden="true">
-                {HEADING_WORDS.map((word, wordIdx) => (
-                  <React.Fragment key={wordIdx}>
-                    <span className="inline-block whitespace-nowrap">
-                      {Array.from(word).map((char, charIdx) => (
-                        <span
-                          key={charIdx}
-                          data-type-char
-                          className="inline"
-                        >
-                          {char}
-                        </span>
-                      ))}
-                    </span>
-                    {wordIdx < HEADING_WORDS.length - 1 ? " " : ""}
-                  </React.Fragment>
-                ))}
-                <span
-                  data-type-cursor
-                  className="ml-1.5 inline-block h-[0.76em] w-[2px] translate-y-[0.06em] bg-ivory/75"
-                />
-              </span>
+              Every ritual upstairs, full banquet dining below.
             </h2>
 
             <p
@@ -544,7 +472,7 @@ export function EventsShowcaseSection() {
                       className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center sm:gap-6"
                     >
                       <h3 className="font-display text-2xl leading-snug font-normal text-[#1a1214] sm:text-3xl">
-                        Get a customised booking for your celebration
+                        Reserve Ground Floor, First Floor, or both floors together
                       </h3>
 
                       <QuoteTriggerButton
@@ -552,7 +480,7 @@ export function EventsShowcaseSection() {
                         source="events-scroll-banner"
                         className="focus-light inline-flex min-h-11 w-full shrink-0 cursor-pointer items-center justify-center gap-2 bg-interactive px-5 py-3 text-sm font-semibold tracking-[0.02em] text-obsidian shadow-sm transition-[background-color,transform] duration-150 hover:bg-interactive-hover active:scale-[0.985] active:bg-[#c8962c] sm:w-auto"
                       >
-                        <span>Customise your booking</span>
+                        <span>Check floor &amp; date rates</span>
                         <ArrowUpRight
                           className="h-4 w-4 shrink-0"
                           weight="bold"

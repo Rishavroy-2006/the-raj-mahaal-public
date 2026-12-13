@@ -59,7 +59,8 @@ export const FAQ_SCHEMA_ITEMS = [
 export const VENUE_INFO = {
   officialName: "THE RAJ MAHAAL",
   exteriorSignageName: "The Rajmahaal Banquet",
-  tagline: "Where Grandeur Meets Celebration",
+  tagline:
+    "Dual-floor central AC banquet hall — 7:00 AM to 2:00 AM full-day bookings at Sulekhar More, Sodepur.",
   category: "Dual-Floor Fully AC Banquet Palace",
   address: {
     street: "Sulekhar More, Natagarh",

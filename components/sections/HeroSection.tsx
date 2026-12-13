@@ -163,7 +163,7 @@ export function HeroSection() {
                 source="hero"
                 className="focus-dark btn-square min-h-11 cursor-pointer px-4 py-2.5 text-sm sm:px-5 sm:py-3 sm:text-base"
               >
-                <span>Request a quote</span>
+                <span>Enquire for your date</span>
                 <ArrowUpRight
                   className="h-3.5 w-3.5 shrink-0"
                   weight="bold"

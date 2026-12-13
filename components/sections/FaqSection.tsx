@@ -2,11 +2,9 @@ import React from "react";
 import {
   ArrowDownRight,
   ArrowUpRight,
-  ChatCircleDots,
   PaperPlaneTilt,
   Plus,
 } from "@phosphor-icons/react/dist/ssr";
-import { AlponaDivider } from "@/components/ui/BengaliMotifs";
 
 interface FaqEntry {
   number: string;
@@ -238,27 +236,6 @@ export function FaqSection() {
               Everything families ask before reserving The Raj Mahaal, from
               floor tours to caterer access.
             </p>
-
-            <AlponaDivider
-              className="mt-6 max-w-[260px]"
-              accentClassName="text-[#1a1214]/45"
-              lineClassName="bg-[#1a1214]/15"
-            />
-
-            <div className="mt-6 inline-flex flex-wrap items-center gap-3 border border-[#1a1214]/15 bg-[#f3ecdd] p-1.5 pl-4">
-              <span className="text-sm text-[#3b2d30]">Still unsure?</span>
-              <a
-                href="#contact"
-                className="focus-light inline-flex min-h-10 items-center gap-1.5 bg-interactive px-4 py-2 text-xs font-semibold text-obsidian transition-[background-color,transform] duration-150 hover:bg-interactive-hover active:scale-[0.985] active:bg-[#c8962c]"
-              >
-                <ChatCircleDots
-                  className="h-4 w-4 shrink-0"
-                  weight="fill"
-                  aria-hidden="true"
-                />
-                <span>Ask a human</span>
-              </a>
-            </div>
           </aside>
 
           {/* RIGHT READING COLUMN */}
@@ -309,11 +286,10 @@ export function FaqSection() {
               <div className="flex flex-col justify-between gap-6 border border-[#1a1214]/15 bg-[#f3ecdd] px-7 py-8 sm:flex-row sm:items-center">
                 <div>
                   <h3 className="font-display text-2xl font-medium text-[#1a1214]">
-                    Question not here?
+                    Walk both floors before booking
                   </h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-[#3b2d30]">
-                    Real people read every message. Our Sodepur desk usually
-                    replies the same day.
+                    Open daily 10:00 AM – 8:00 PM at Sulekhar More, Natagarh.
                   </p>
                 </div>
 
@@ -321,7 +297,7 @@ export function FaqSection() {
                   href="#contact"
                   className="focus-light inline-flex min-h-11 shrink-0 items-center justify-center gap-2 bg-interactive px-6 py-3 text-sm font-semibold text-obsidian shadow-[0_12px_28px_-8px_rgba(26,18,20,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-interactive-hover active:translate-y-0 active:scale-[0.985] active:bg-[#c8962c]"
                 >
-                  <span>Talk to us</span>
+                  <span>Schedule a floor walk-through</span>
                   <PaperPlaneTilt
                     className="h-4 w-4 shrink-0"
                     weight="fill"

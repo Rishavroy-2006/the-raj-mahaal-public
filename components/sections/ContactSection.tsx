@@ -214,9 +214,9 @@ export function ContactSection() {
             </h2>
 
             <p className="mt-7 max-w-md text-base leading-[1.7] text-pretty text-stone sm:text-lg">
-              Tell us a little about the gathering you are planning. Every
-              message goes straight to our booking team, so you receive
-              practical floor guidance and honest date availability.
+              Share your celebration date, expected headcount, and floor
+              preference. Our Sodepur desk checks the booking ledger and replies
+              with open slots and rental rates.
             </p>
 
             <div

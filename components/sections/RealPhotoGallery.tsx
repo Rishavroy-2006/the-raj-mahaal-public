@@ -419,9 +419,17 @@ export function RealPhotoGallery() {
     <section
       ref={sectionRef}
       id="gallery"
-      className="scroll-mt-16 bg-obsidian pt-16 pb-14 sm:py-20"
+      className="relative scroll-mt-16 overflow-hidden bg-obsidian pt-14 pb-14 sm:pt-20 sm:pb-20"
     >
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0"
+        style={{
+          background:
+            "linear-gradient(180deg, #160f11 0%, rgba(22, 15, 17, 0) 115px), radial-gradient(ellipse 80% 54% at 50% 16%, rgba(92, 12, 27, 0.78) 0%, rgba(60, 6, 16, 0.38) 54%, transparent 84%), radial-gradient(circle at 22% 80%, rgba(212, 175, 55, 0.09) 0%, transparent 48%), radial-gradient(circle at 82% 32%, rgba(212, 175, 55, 0.08) 0%, transparent 44%)",
+        }}
+      />
+      <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
         <div className="flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
           <div className="max-w-xl">
             <h2 className="font-display text-balance text-3xl font-medium tracking-tight text-white sm:text-4xl">
